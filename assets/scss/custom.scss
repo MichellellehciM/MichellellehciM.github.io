@@ -1,8 +1,49 @@
+/* ============================================================
+   淺色 / 深色模式顏色
+   - :root 是淺色模式（預設）
+   - [data-scheme="dark"] 是深色模式，數值維持原本的設計
+   所有顏色都改用變數，下面的樣式只引用變數
+   ============================================================ */
+:root {
+  --my-text: #2e2e2e;
+  --my-subtitle: #0b6c8c;
+  --my-heading: #8a5300;
+  --my-link: #0969a8;
+  --my-toc-link: #333333;
+  --my-quote-text: #9c1f99;
+  --my-quote-bg: #eef7fb;
+  --my-quote-border: #1f9fc7;
+  --my-table-cell-bg: #f6f8fa;
+  --my-table-cell-text: #1f2328;
+  --my-table-head-bg: #e3eaf0;
+  --my-table-head-text: #1f2328;
+  --my-table-border: #d0d7de;
+
+  /* 覆寫主題的行內程式碼文字色（原本 #808080 在淺色背景上太淡） */
+  --code-text-color: #3a3a3a;
+}
+
+:root[data-scheme="dark"] {
+  --my-text: #e0e0e0;
+  --my-subtitle: #61dafb;
+  --my-heading: #f8f9c9;
+  --my-link: #8edef5;
+  --my-toc-link: #fcfccf;
+  --my-quote-text: #e891eb;
+  --my-quote-bg: #282c34;
+  --my-quote-border: #61dafb;
+  --my-table-cell-bg: #424242;
+  --my-table-cell-text: #ffffff;
+  --my-table-head-bg: #424242;
+  --my-table-head-text: #f8f9c9;
+  --my-table-border: #5a5a5a;
+}
+
 /* Markdown 文章內容字體與結構 */
 .article-content {
     font-size: 1.2rem;
     line-height: 1.6;
-    color: #e0e0e0;
+    color: var(--my-text);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
 }
@@ -20,7 +61,7 @@
     font-size: 1.1rem;
     font-weight: bold;
 
-    color: #61dafb;
+    color: var(--my-subtitle);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
 }
@@ -55,7 +96,7 @@
 
 
 .article-content h2{
-  color: #f8f9c9;
+  color: var(--my-heading);
 }
   h1 {
     font-size: 1.75rem;
@@ -112,15 +153,15 @@
   // }
 
 blockquote {
-  border-left: 4px solid #61dafb;
+  border-left: 4px solid var(--my-quote-border);
   size: 1.1rem;
   padding: 0.5rem 1rem;
   margin: 1rem 0;
-  background-color: #282c34;
-  color: #e891eb;
+  background-color: var(--my-quote-bg);
+  color: var(--my-quote-text);
 }
 a {
-  color: #8edef5;
+  color: var(--my-link);
   text-decoration: none;
   transition: color 0.3s ease;
 }
@@ -140,7 +181,7 @@ a {
 #TableOfContents a {
   font-size: 1.1rem;
   line-height: 1;
-  color: #fcfccf;
+  color: var(--my-toc-link);
 
 }
 
@@ -149,7 +190,6 @@ pre.chroma {
   font-size: 1.2rem;
   line-height: 1.5;
   border-radius: 6px; 
-  background-color: #1e1e1e;
   font-family: "Fira Code", "Courier New", monospace;
   display: flex;
   padding: 1em;
@@ -166,8 +206,9 @@ pre.chroma {
 
 /* 只針對 .table-wrapper 的表格欄位（td）設定樣式 */
 .table-wrapper table td {
-  background-color: #424242;
-  color: #ffffff;
+  background-color: var(--my-table-cell-bg);
+  color: var(--my-table-cell-text);
+  border-color: var(--my-table-border);
   font-weight: bold;
   padding: 0.5rem;
   white-space: nowrap;
@@ -176,11 +217,17 @@ pre.chroma {
 
 /* 只針對 .table-wrapper 的表格標題（th）設定樣式+置中 */
 .table-wrapper table th {
-  background-color: #424242;
-  color: #f8f9c9;
+  background-color: var(--my-table-head-bg);
+  color: var(--my-table-head-text);
+  border-color: var(--my-table-border);
   font-weight: bold;
   padding: 0.5rem;
   white-space: nowrap;
   text-align: center;  /* 明確指定標題置中 */
 }
 
+
+/* 深色模式的程式碼區塊背景（淺色模式沿用主題的淺色背景，才不會跟淺色的語法高亮配色衝突） */
+:root[data-scheme="dark"] pre.chroma {
+  background-color: #1e1e1e;
+}

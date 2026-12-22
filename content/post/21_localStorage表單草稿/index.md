@@ -3,6 +3,7 @@ title: 用 localStorage 保留填到一半的表單，並讓使用者選擇是�
 description: 誤關分頁、重新整理、登入逾時，表單內容全部消失？本篇用 React + TypeScript 實作「表單草稿」功能：自動暫存到 localStorage、重新打開時讓使用者決定要不要還原，並整理實務上最常踩的 5 個坑。
 slug: react-form-draft-localstorage
 date: 2026-12-21 10:00:00+0800
+image: localstorage-form-draft.png
 categories:
   - 前端開發
   - 程式設計

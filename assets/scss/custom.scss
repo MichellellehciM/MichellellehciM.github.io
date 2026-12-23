@@ -11,6 +11,7 @@
   --line: #cfcfcb;
   --key: #2f4fc0;
   --display: "Anton", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --title: "Barlow Semi Condensed", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;   /* 中英混排標題 */
   --pill: "Young Serif", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", serif;
   --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 
@@ -208,7 +209,8 @@ main.main > .topic-bar { margin-bottom: -20px; }
 .poster a:hover .pill { color: #fff; background: #161616; border-color: #fff; }
 .poster-title {
   margin: 14px 0 0;
-  font: 900 2.1rem/1.35 var(--display);
+  font: 800 2.1rem/1.4 var(--title);
+  letter-spacing: 0.02em;
   text-wrap: pretty;
   .poster a:hover & { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 }
@@ -227,7 +229,7 @@ footer.site-footer {
 /* ---------- 其他頁面共用的小元件 ---------- */
 .widget-icon { display: none; }
 .section-title { font: 900 1.8rem/1.4 var(--display); color: var(--ink); a { color: inherit; } }
-.article-title { font: 900 2rem/1.4 var(--display); }
+.article-title { font: 800 2rem/1.4 var(--title); }
 .article-list--compact article > a { padding: 16px 0; }
 .search-form input { border-bottom: 1px solid var(--ink); }
 .widget.archives .archives-year a { padding: 10px 0; }
@@ -262,7 +264,8 @@ footer.site-footer {
 }
 .story-title {
   margin: 20px 0 0;
-  font: 900 clamp(3rem, 3.6vw, 5rem)/1.25 var(--display);
+  font: 800 clamp(3rem, 3.6vw, 5rem)/1.25 var(--title);
+  letter-spacing: 0.01em;
   color: var(--ink);
   text-wrap: pretty;
 }
@@ -292,8 +295,8 @@ footer.site-footer {
   strong { font-weight: 700; }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--display);
-    font-weight: 900;
+    font-family: var(--title);
+    font-weight: 800;
     line-height: 1.35;
     color: var(--ink);
     border: 0;

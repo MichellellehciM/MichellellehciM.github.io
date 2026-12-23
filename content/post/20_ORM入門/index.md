@@ -3,7 +3,7 @@ title: ORM 新手入門：什麼是 ORM？讓資料庫操作超直覺，從原�
 description: 用最白話的方式帶你入門 ORM（Object-Relational Mapping）！為什麼現代網站都用 ORM？它如何讓資料庫 CRUD 更簡單？搭配 Django/Python 實例對照 SQL，讓你資料處理技術再升級。
 slug: orm-guide
 date: 2025-06-26 10:00:00+0000
-image: cover-poster.jpg
+image: orm-crud.png
 categories:
   - 資料庫
   - 程式設計

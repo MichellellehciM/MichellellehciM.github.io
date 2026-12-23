@@ -1,0 +1,14 @@
+{{ $related := (where (.Site.RegularPages.Related .) "Params.hidden" "!=" true) | first 5 }}
+{{ with $related }}
+<aside class="related-content--wrapper">
+    <h2 class="section-title">{{ T "article.relatedContent" }}</h2>
+    <div class="related-posters">
+        {{ range . }}
+        <a href="{{ .RelPermalink }}">
+            {{ partial "poster-cover.html" (dict "page" . "sizes" "200px") }}
+            <h3 class="poster-title">{{ .Title }}</h3>
+        </a>
+        {{ end }}
+    </div>
+</aside>
+{{ end }}

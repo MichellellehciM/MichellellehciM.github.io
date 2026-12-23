@@ -4,7 +4,7 @@ title: Python 靜態方法（@staticmethod）新手教學：什麼時候該用�
 description: 本文將帶你從零開始理解 Python 中的 @staticmethod 是什麼、與一般方法的差別、什麼時候該使用，搭配實用範例與常見問答，幫助你輕鬆掌握靜態方法的觀念。
 slug: python-staticmethod-guide
 date: 2025-05-01 10:00:00+0800
-image: cover-poster.jpg
+image: python_staticmethod_guide.png
 categories:
   - Python
   - 程式設計

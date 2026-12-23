@@ -3,7 +3,7 @@ title: Python 字串格式化入門：從 `%` 到 `f-string` 一次搞懂
 description: 本篇帶你用簡單範例學會 Python 的三種常見字串格式化方式，包含舊式 `%` 格式、新式 `.format()`，以及 Python 3.6 之後最推薦的 f-string。
 slug: python-fstring
 date: 2024-11-29 10:00:00+0000
-image: cover-poster.jpg
+image: python_f-string.png
 categories:
   - Python
   - 程式設計

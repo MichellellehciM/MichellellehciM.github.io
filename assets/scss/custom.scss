@@ -156,7 +156,7 @@ main.main {
   svg { display: none; }
   [data-scheme="dark"] & { border-color: var(--ink); }
 }
-@media (max-width: 767px) { .topbar .menu-social { display: none; } }
+@media (max-width: 1023px) { .topbar .menu-social { display: none; } }
 .menu-social svg { width: 20px; height: 20px; stroke: var(--ink); display: block; }
 
 /* ---------- 首頁：直式海報格 ---------- */
@@ -188,8 +188,9 @@ main.main > .topic-bar { margin-bottom: -20px; }
   position: relative;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--ink);
-  background: var(--surface);
-  .poster-grid & img {      /* 封面完整顯示、永遠不裁切 */
+  background: var(--surface) center / auto 130%;   /* 橫式封面的模糊底圖 */
+  overflow: hidden;
+  img {      /* 封面完整顯示、永遠不裁切 */
     display: block;
     width: 100%;
     height: 100%;
@@ -245,6 +246,11 @@ footer.site-footer {
   padding-bottom: 36px;
   border-bottom: 1px solid var(--ink);
   @include respond(md) { grid-template-columns: var(--cover) minmax(0, 1fr); align-items: end; }
+}
+.story-header--wide {
+  grid-template-columns: minmax(0, 1fr);
+  .story-heading { order: -1; }
+  .story-title { max-width: 24em; }
 }
 .story-cover img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
 .story-meta {
@@ -391,16 +397,19 @@ footer.site-footer {
   .m, .mi, .mf, .mh, .mb, .mo, .il { color: #c3aede !important; }
 }
 
-/* 相關文章：封面在上、標題在下，文字不壓在圖片上 */
-.related-content { padding-bottom: 8px; }
-.related-content .article-list--tile article {
-  width: 190px;
-  height: auto;
-  margin-right: 18px;
-  .article-image { position: static; height: auto; }
-  .article-image img { display: block; height: auto; aspect-ratio: 4 / 5; object-fit: contain; background: var(--surface); border: 1px solid var(--ink); }
-  .article-details { height: auto; padding: 10px 0 0; background: none !important; }
-  .article-title { font-size: 1.6rem; line-height: 1.4; color: var(--ink) !important; }
+/* 相關文章：和首頁同一種封面框 */
+.related-posters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(170px, 1fr);
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  a { color: var(--ink); }
+  .poster-title { font-size: 1.6rem; line-height: 1.4; margin-top: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* 列表小縮圖：保留原比例，不裁成方形 */
+.article-list--compact article .article-image img { width: 96px; height: 60px; object-fit: contain; object-position: right center; }

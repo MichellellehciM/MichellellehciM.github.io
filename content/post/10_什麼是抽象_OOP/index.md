@@ -4,7 +4,7 @@ title: Python OOP入門指南 (二) ：抽象  掌握 ABC 與 @abstractmethod
 description: 本篇教你從零開始理解什麼是 Python 的抽象類別（abstract class），用簡單範例幫助新手學會設計規範與繼承。
 slug: python-abstract-class-guide
 date: 2025-05-26 10:00:00+0000
-image: cover-poster.jpg
+image: python_abc_guide.png
 categories:
 - Python
 - 程式設計

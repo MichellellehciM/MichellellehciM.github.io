@@ -3,7 +3,7 @@ title: Python 可迭代 (Iteratable) 與 迭代器 (Iterator) 入門
 description: 本篇帶你用簡單方式理解 Python 的迭代機制，包含什麼是可迭代物件（iterable）與迭代器（iterator），以及新手常見問題。
 slug: python-iterator
 date: 2024-11-30 10:00:00+0000
-image: cover-poster.jpg
+image: python_iterator.png
 categories:
   - Python
   - 程式設計

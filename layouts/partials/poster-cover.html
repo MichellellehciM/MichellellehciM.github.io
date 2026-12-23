@@ -1,0 +1,24 @@
+{{- /* 直式 4:5 封面框，圖片永遠完整顯示。
+       直式封面剛好填滿；橫式封面置中，上下用同一張圖的模糊版補滿，不裁切。
+       用法：partial "poster-cover.html" (dict "page" . "sizes" "25vw" "pill" true) */ -}}
+{{- $p := .page -}}
+{{- $image := partialCached "helper/image" (dict "Context" $p "Type" "articleList") $p.RelPermalink "articleList" -}}
+{{- $bg := "" -}}
+{{- with $image.resource -}}
+    {{- if gt (div (float .Width) .Height) 0.85 -}}
+        {{- $bg = (.Resize "96x png" | images.Filter (images.GaussianBlur 9)).RelPermalink -}}
+    {{- end -}}
+{{- end -}}
+<div class="poster-cover"{{ with $bg }} style="background-image: url('{{ . | safeCSS }}')"{{ end }}>
+    {{- with $image.resource -}}
+        {{- $s := .Resize "480x webp q85" -}}{{- $l := .Resize "960x webp q85" -}}
+        <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 960w" sizes="{{ $.sizes }}" width="{{ $s.Width }}" height="{{ $s.Height }}" loading="lazy" alt="">
+    {{- else -}}
+        {{- with $image.permalink }}<img src="{{ . }}" loading="lazy" alt="">{{ end -}}
+    {{- end -}}
+    {{- if .pill -}}
+    <span class="pill">
+        {{- with $p.GetTerms "categories" }}{{ (index . 0).LinkTitle }} – {{ end -}}
+        <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time></span>
+    {{- end -}}
+</div>

@@ -1,17 +1,6 @@
-{{- $image := partialCached "helper/image" (dict "Context" . "Type" "articleList") .RelPermalink "articleList" -}}
 <article class="poster">
     <a href="{{ .RelPermalink }}">
-        <div class="poster-cover">
-            {{- with $image.resource -}}
-                {{- $s := .Resize "480x" -}}{{- $l := .Resize "960x" -}}
-                <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 960w" sizes="(min-width: 1024px) 25vw, (min-width: 560px) 50vw, 100vw" width="{{ $s.Width }}" height="{{ $s.Height }}" loading="lazy" alt="">
-            {{- else -}}
-                {{- with $image.permalink }}<img src="{{ . }}" loading="lazy" alt="">{{ end -}}
-            {{- end -}}
-            <span class="pill">
-                {{- with .GetTerms "categories" }}{{ (index . 0).LinkTitle }} – {{ end -}}
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></span>
-        </div>
+        {{ partial "poster-cover.html" (dict "page" . "pill" true "sizes" "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 560px) 50vw, 100vw") }}
         <h2 class="poster-title">{{ .Title }}</h2>
     </a>
 </article>

@@ -383,7 +383,7 @@ footer.site-footer {
   margin-right: 24px;
   .article-image { position: static; height: auto; }
   .article-image img { display: block; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 3px; }
-  .article-details { height: auto; padding: 12px 0 0; background: none; }
+  .article-details { height: auto; padding: 12px 0 0; background: none !important; }
   .article-title { font-size: 1.6rem; line-height: 1.55; color: var(--ink); }
 }
 

@@ -4,7 +4,7 @@ title: 什麼是 API、REST、RESTful API？一次搞懂概念與實作原則
 description: 本文深入解析什麼是 API、REST 與 RESTful API，說明它們的差異、關係與設計原則，並透過 HTTP 方法與 Django REST Framework 範例，幫助新手建立完整理解。
 slug: what-is-restful-api
 date: 2025-06-20 10:00:00+0800
-image: restful_api_guide.png
+image: cover-mist.jpg
 categories:
 
 - Web開發

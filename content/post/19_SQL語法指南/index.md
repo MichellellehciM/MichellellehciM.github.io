@@ -3,7 +3,7 @@ title: SQL 新手入門：一篇學會資料庫 CRUD，從基礎到進階！
 description: 不懂 SQL 沒關係，用白話文帶你從零理解 SQL 與資料庫操作，重點 CRUD 一次學會，讓你資料處理技能大升級！
 slug: sql-crud-guide
 date: 2025-06-26 10:00:00+0000
-image: sql-crud.png
+image: cover-mist.jpg
 categories:
 - 資料庫
 - 程式設計

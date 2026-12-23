@@ -1,233 +1,390 @@
 /* ============================================================
-   淺色 / 深色模式顏色
-   - :root 是淺色模式（預設）
-   - [data-scheme="dark"] 是深色模式，數值維持原本的設計
-   所有顏色都改用變數，下面的樣式只引用變數
+   雜誌感極簡風格
+   顏色只有黑白灰加一個主色（霧藍），淺色與深色共用同一套變數名稱
    ============================================================ */
 :root {
-  --my-text: #2e2e2e;
-  --my-subtitle: #0b6c8c;
-  --my-heading: #8a5300;
-  --my-link: #0969a8;
-  --my-toc-link: #333333;
-  --my-quote-text: #9c1f99;
-  --my-quote-bg: #eef7fb;
-  --my-quote-border: #1f9fc7;
-  --my-table-cell-bg: #f6f8fa;
-  --my-table-cell-text: #1f2328;
-  --my-table-head-bg: #e3eaf0;
-  --my-table-head-text: #1f2328;
-  --my-table-border: #d0d7de;
+  --paper: #fcfcfb;
+  --surface: #f3f5f6;
+  --ink: #1d2226;
+  --ink-soft: #565f67;
+  --ink-faint: #6d767e;
+  --line: #e1e5e8;
+  --mist: #466681;
+  --serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 
-  /* 覆寫主題的行內程式碼文字色（原本 #808080 在淺色背景上太淡） */
-  --code-text-color: #3a3a3a;
+  /* 對應到主題原本的變數 */
+  --body-background: var(--paper);
+  --body-text-color: var(--ink-soft);
+  --accent-color: var(--ink);
+  --accent-color-darker: var(--mist);
+  --accent-color-text: var(--paper);
+  --card-background: transparent;
+  --card-background-selected: transparent;
+  --card-text-color-main: var(--ink);
+  --card-text-color-secondary: var(--ink-soft);
+  --card-text-color-tertiary: var(--ink-faint);
+  --card-separator-color: var(--line);
+  --card-border-radius: 0px;
+  --tag-border-radius: 3px;
+  --base-font-family: var(--sans);
+  --code-font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Noto Sans TC", monospace;
+  --code-background-color: var(--surface);
+  --code-text-color: var(--ink);
+  --blockquote-background-color: transparent;
+  --table-border-color: var(--line);
+  --tr-even-background-color: transparent;
+  --shadow-l1: none;
+  --shadow-l2: none;
+  --section-separation: 48px;
 }
 
 :root[data-scheme="dark"] {
-  --my-text: #e0e0e0;
-  --my-subtitle: #61dafb;
-  --my-heading: #f8f9c9;
-  --my-link: #8edef5;
-  --my-toc-link: #fcfccf;
-  --my-quote-text: #e891eb;
-  --my-quote-bg: #282c34;
-  --my-quote-border: #61dafb;
-  --my-table-cell-bg: #424242;
-  --my-table-cell-text: #ffffff;
-  --my-table-head-bg: #424242;
-  --my-table-head-text: #f8f9c9;
-  --my-table-border: #5a5a5a;
+  --paper: #15181b;
+  --surface: #1e2327;
+  --ink: #e9ecee;
+  --ink-soft: #abb4bb;
+  --ink-faint: #8b959d;
+  --line: #2c3237;
+  --mist: #a3bdd1;
+  --body-background: var(--paper);
+  --body-text-color: var(--ink-soft);
+  --accent-color: var(--ink);
+  --accent-color-darker: var(--mist);
+  --accent-color-text: var(--paper);
+  --card-background: transparent;
+  --card-background-selected: transparent;
+  --card-text-color-main: var(--ink);
+  --card-text-color-secondary: var(--ink-soft);
+  --card-text-color-tertiary: var(--ink-faint);
+  --card-separator-color: var(--line);
+  --code-background-color: var(--surface);
+  --code-text-color: var(--ink);
+  --blockquote-background-color: transparent;
+  --table-border-color: var(--line);
+  --tr-even-background-color: transparent;
 }
 
-/* Markdown 文章內容字體與結構 */
-.article-content {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: var(--my-text);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
+[data-scheme="light"],
+[data-scheme="dark"] {
+  --pre-background-color: var(--surface);
+  --pre-text-color: var(--ink);
 }
 
+a { transition: color 0.2s ease; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible { outline: 2px solid var(--mist); outline-offset: 3px; }
+
+/* ---------- 版面 ---------- */
+.container.extended {
+  @include respond(lg) {
+    --left-sidebar-max-width: 170px;
+    --right-sidebar-max-width: 230px;
+    gap: 48px;
+  }
+  @include respond(xl) {
+    max-width: 1400px;
+    --left-sidebar-max-width: 180px;
+    --right-sidebar-max-width: 260px;
+    gap: 64px;
+    padding: 0 40px;
+  }
+}
+.left-sidebar, .right-sidebar { @include respond(lg) { width: 100%; } }
+
+/* ---------- 左側欄 ---------- */
+.left-sidebar { --sidebar-avatar-size: 72px !important; }
+.sidebar header .site-avatar .emoji { display: none; }
+.sidebar header .site-name {
+  font: 600 2.2rem/1.35 var(--serif);
+  a { color: var(--ink); }
+}
+.sidebar header .site-description { font-size: 1.4rem; }
+.menu-social svg { width: 20px; height: 20px; }
+#main-menu {
+  font-size: 1.5rem;
+  --menu-icon-separation: 14px;
+  background-color: var(--paper);
+  li svg { width: 18px; height: 18px; }
+  li a:hover, li.current a { color: var(--mist); }
+  li.current a { font-weight: 500; }
+  &, .menu-bottom-section ol { gap: 20px; }
+}
+#dark-mode-toggle { font-weight: 400 !important; color: var(--ink-soft) !important; }
+
+/* ---------- 右側欄 ---------- */
+.right-sidebar { --widget-separation: 44px; }
+.widget-icon { display: none; }
+.section-title {
+  font: 600 1.7rem/1.4 var(--serif);
+  text-transform: none;
+  color: var(--ink);
+  margin-bottom: 12px;
+  a { color: inherit; }
+}
+.search-form.widget {
+  label { display: none; }
+  input {
+    font: 400 1.5rem/1.4 var(--sans);
+    padding: 10px 44px 10px 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    &:focus { border-color: var(--mist); }
+    &::placeholder { color: var(--ink-faint); }
+  }
+  button { width: 40px; }
+}
+.widget.archives .archives-year {
+  border-bottom: 1px solid var(--line) !important;
+  a { padding: 11px 0; font-size: 1.5rem; }
+  a span.year { font-weight: 400; }
+}
+.tagCloud .tagCloud-tags {
+  gap: 8px 18px;
+  a { padding: 0; font-size: 1.4rem; color: var(--ink-soft); &:hover { color: var(--mist); } }
+}
+
+/* ---------- 首頁：第一篇大圖，其餘兩欄 ---------- */
+.article-list:not(.article-list--compact):not(.article-list--tile) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px 36px;
+  @include respond(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px 36px;
+    article:first-child { grid-column: 1 / -1; }
+    article:first-child .article-title { font-size: 3rem; }
+    article:first-child .article-subtitle { font-size: 1.6rem; }
+  }
+  article { overflow: visible; }
+  .article-details { padding: 20px 0 0; gap: 10px; justify-content: flex-start; }
+
+  /* 封面統一 16:9，圖片完整顯示、永遠不裁切 */
+  .article-image {
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--surface);
+    a { display: block; }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+  }
+  article:hover .article-title a { color: var(--mist); }
+}
+[data-scheme="dark"] .article-image img { filter: brightness(0.86); }
 
 .article-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #35c9f2;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
+  font: 600 2rem/1.5 var(--serif);
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  a { transition: color 0.2s ease; }
 }
-
 .article-subtitle {
-    font-size: 1.1rem;
-    font-weight: bold;
-
-    color: var(--my-subtitle);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
+  font: 400 1.45rem/1.75 var(--sans);
+  color: var(--ink-soft);
 }
-
+.article-list .article-subtitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .article-category {
-    font-size: 0.5rem;
-    font-weight: bold;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
-    padding: 0.5rem 0.2rem;
-}
-
-.article-category a {
-    font-size: 1.3rem;
-    color: #f8f9c9;
-    text-decoration: none;
-    padding: 0.5rem 1.5rem;
-    border-radius: 0.3rem;
-    background-color: #282c34;
-    transition: all 0.3s ease-in-out;
-    
-}
-.article-category a:hover{
-    text-decoration: none;
-    font-weight: bold;
-    padding: 0.5rem 2.2rem;
-    transition: all 0.3s ;
-    color: #f8f9c9;
-    background-color: #4f6368;
-
-}
-
-
-.article-content h2{
-  color: var(--my-heading);
-}
-  h1 {
-    font-size: 1.75rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
-  }
-
-  h2 {
-    font-size: 1.5rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
-  }
-
-  p {
-    font-size: 1.2rem;
-          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
+  gap: 4px 14px;
+  a,
+  .article-list article:nth-child(n) & a {
     padding: 0;
-    line-height: 1.6;
+    background: none;
+    color: var(--mist);
+    font: 500 1.35rem/1.5 var(--sans);
+    &:hover { color: var(--ink); background: none; }
+  }
+}
+.article-time {
+  svg { display: none; }
+  time { font-size: 1.35rem; color: var(--ink-faint); }
+}
+
+.pagination {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  gap: 24px;
+  .page-link { padding: 4px 0; font-size: 1.5rem; }
+  .page-link.current { color: var(--mist); font-weight: 500; }
+}
+footer.site-footer {
+  &:before { height: 1px; width: 100%; background: var(--line); }
+  .copyright { font-weight: 400; color: var(--ink-soft); }
+  .powerby { color: var(--ink-faint); a { color: inherit; font-weight: 400; } }
+}
+
+/* 列表、標籤頁的小卡 */
+.article-list--compact article > a { padding: 18px 0; }
+.article-list--tile article { border-radius: 3px; }
+
+/* ---------- 文章頁 ---------- */
+.article-page {
+  .main-article {
+    overflow: visible;
+    width: 100%;
+    max-width: 720px;   /* 封面和文字同寬，左右對齊 */
+    margin-inline: auto;
+    .article-header .article-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;   /* 封面完整顯示，不裁切 */
+      border-radius: 3px;
+    }
+    .article-header .article-details,
+    .article-content,
+    .article-footer {
+      width: 100%;
+      max-width: 720px;
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+    .article-header .article-details { padding-top: 40px; gap: 16px; }
+    .article-header .article-title { font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1.4; }
+    .article-header .article-subtitle { font-size: 1.7rem; line-height: 1.8; margin-top: 6px; }
+    .article-footer { border-top: 1px solid var(--line); padding-top: 24px; }
+    .article-tags a { padding: 0; background: none; color: var(--ink-soft); &:hover { color: var(--mist); } }
+    .article-tags a::before { content: "#"; opacity: 0.6; }
+  }
+}
+
+.article-content {
+  --card-padding: 0px;            /* 主題用這個值做負邊距，歸零讓所有區塊對齊文字欄 */
+  font: 400 1.7rem/1.95 var(--sans);
+  color: var(--ink);
+  p, li { font-size: inherit; line-height: inherit; }
+  > p { margin: 1.4em 0; }
+  li { margin: 0.4em 0; }
+  li::marker { color: var(--mist); }
+  li:has(> input[type="checkbox"]) { list-style: none; margin-inline-start: -1.2em; }
+  ul, ol { padding-inline-start: 1.5em; }
+  strong { font-weight: 700; }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink);
+    border: 0;
+    margin-inline: 0;
+    padding-inline: 0;
+    text-wrap: pretty;
+  }
+  h1, h2 { font-size: 2.6rem; margin-block: 2.4em 0.8em; }
+  h3 { font-size: 2.1rem; margin-block: 2em 0.6em; }
+  h4 { font-size: 1.8rem; margin-block: 1.8em 0.5em; }
+  hr + h2 { margin-top: 1.4em; }
+  hr { width: 100%; height: 1px; margin: 56px 0; background: var(--line); opacity: 1; }
+
+  a:not(.header-anchor) {
+    color: var(--mist);
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    &:hover { box-shadow: none; text-decoration-color: currentColor; }
   }
 
-  li {
-    font-size: 1.2rem;
-          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
+  blockquote {
+    margin: 2em 0;
+    padding: 4px 0 4px 24px;
+    border-inline-start: 1px solid var(--mist);
+    color: var(--ink-soft);
+    p { margin: 0.4em 0; }
+    strong { color: var(--ink); font-weight: 500; }
+  }
+
+  code { font-size: 0.88em; padding: 0.15em 0.4em; }
+
+  .highlight {
+    margin: 2em 0;
+    padding: 22px 24px;
+    border-radius: 4px;
+    overflow: hidden;
+    > .chroma { overflow-x: auto; }
+    pre, table, td, code { font-size: 1.4rem; line-height: 1.75; }
+    pre { overflow-x: auto; }
+    .lntable { margin: 0; display: table; td { padding: 0; border: 0; } }
+    .lntd:first-child { padding-right: 18px; opacity: 0.45; user-select: none; }
+  }
+  .copyCodeButton {
+    top: 10px;
+    right: 10px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 5px 12px;
+    font: 400 1.3rem/1.4 var(--sans);
+    &:focus-visible { opacity: 1; }
   }
 
   .table-wrapper {
-    font-size: 1.1rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
+    margin-block: 2em;
+    padding: 0;
+    table { margin: 0; font-size: 1.5rem; line-height: 1.7; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+    th, td { border: 0; border-bottom: 1px solid var(--line); padding: 12px 18px 12px 0; min-width: 7em; text-align: start; }
+    th { font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
   }
+  figure, .gallery { margin-block: 2em; }
+  img { border-radius: 3px; }
+}
 
-  td,
-  th {
-    padding: 0.4rem 0.6rem;
-    font-size: 1rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+/* 目錄 */
+.widget--toc #TableOfContents {
+  ol, ul { counter-reset: none; }
+  li { margin: 0; padding: 0; line-height: 1.6; }
+  li > ol, li > ul { margin: 0 0 4px; padding-left: 14px; }
+  ol li a:first-of-type::before { content: none; }
+  a { display: block; font-size: 1.4rem; padding: 6px 0; color: var(--ink-soft); }
+  a:hover { color: var(--mist); }
+  code { font-family: inherit; }
+  li.active-class > a {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    border: 0;
+    font-weight: 500;
+    color: var(--mist);
   }
-
-  // code {
-  //   background-color: #282c34;
-  //   color: #f8f8f2;
-  //   padding: 0.2em 0.4em;
-  //   border-radius: 4px;
-  //   font-family: "Fira Code", "Courier New", monospace;
-  //   font-size: 1rem;
-  // }
-
-blockquote {
-  border-left: 4px solid var(--my-quote-border);
-  size: 1.1rem;
-  padding: 0.5rem 1rem;
-  margin: 1rem 0;
-  background-color: var(--my-quote-bg);
-  color: var(--my-quote-text);
-}
-a {
-  color: var(--my-link);
-  text-decoration: none;
-  transition: color 0.3s ease;
 }
 
-#TableOfContents {
-  margin: 0;
-  padding: 0;
+/* 程式碼上色：只用霧藍、灰和一個暖灰，不搶文字 */
+.chroma { background: none !important; font-variant-ligatures: none; }
+.chroma {
+  .k, .kd, .kn, .kr, .kc, .kp, .ow { color: var(--mist) !important; font-weight: 500; }
+  .kt, .nc, .nn, .nb, .bp { color: #5d6f3f !important; }
+  .s, .s1, .s2, .sa, .sb, .sd, .se, .si, .sx, .dl, .sc, .sh { color: #8a5a3c !important; }
+  .m, .mi, .mf, .mh, .mb, .mo, .il { color: #75569a !important; }
+  .c, .c1, .cm, .cs, .cp, .ch, .cpf { color: var(--ink-faint) !important; font-style: normal; }
+  .nf, .fm, .nd, .nt { color: var(--ink) !important; font-weight: 500; }
+  .n, .nx, .na, .nv, .no, .p, .o, .w, .err, .lnt, .ln { color: inherit !important; background: none !important; }
+}
+[data-scheme="dark"] .chroma {
+  .kt, .nc, .nn, .nb, .bp { color: #b4c394 !important; }
+  .s, .s1, .s2, .sa, .sb, .sd, .se, .si, .sx, .dl, .sc, .sh { color: #d8b196 !important; }
+  .m, .mi, .mf, .mh, .mb, .mo, .il { color: #c3aede !important; }
 }
 
-#TableOfContents ol,
-#TableOfContents li {
-  margin: 0;
-  padding: 0.2rem 0;
-  line-height: 1.2;
+/* 相關文章：封面在上、標題在下，文字不壓在圖片上 */
+.related-content .article-list--tile article {
+  width: 230px;
+  height: auto;
+  margin-right: 24px;
+  .article-image { position: static; height: auto; }
+  .article-image img { display: block; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 3px; }
+  .article-details { height: auto; padding: 12px 0 0; background: none; }
+  .article-title { font-size: 1.6rem; line-height: 1.55; color: var(--ink); }
 }
 
-#TableOfContents a {
-  font-size: 1.1rem;
-  line-height: 1;
-  color: var(--my-toc-link);
-
-}
-
-/* 程式碼區塊樣式（多行） */
-pre.chroma {
-  font-size: 1.2rem;
-  line-height: 1.5;
-  border-radius: 6px; 
-  font-family: "Fira Code", "Courier New", monospace;
-  display: flex;
-  padding: 1em;
-}
-
-
-.table-wrapper table {
-  table-layout: auto; 
-  width: auto;
-  margin-left: 0;
-  margin-right: auto;
-  white-space: nowrap;
-}
-
-/* 只針對 .table-wrapper 的表格欄位（td）設定樣式 */
-.table-wrapper table td {
-  background-color: var(--my-table-cell-bg);
-  color: var(--my-table-cell-text);
-  border-color: var(--my-table-border);
-  font-weight: bold;
-  padding: 0.5rem;
-  white-space: nowrap;
-  text-align: left;   /* 明確指定欄位靠左 */
-}
-
-/* 只針對 .table-wrapper 的表格標題（th）設定樣式+置中 */
-.table-wrapper table th {
-  background-color: var(--my-table-head-bg);
-  color: var(--my-table-head-text);
-  border-color: var(--my-table-border);
-  font-weight: bold;
-  padding: 0.5rem;
-  white-space: nowrap;
-  text-align: center;  /* 明確指定標題置中 */
-}
-
-
-/* 深色模式的程式碼區塊背景（淺色模式沿用主題的淺色背景，才不會跟淺色的語法高亮配色衝突） */
-:root[data-scheme="dark"] pre.chroma {
-  background-color: #1e1e1e;
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

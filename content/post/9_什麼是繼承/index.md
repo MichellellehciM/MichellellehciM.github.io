@@ -3,7 +3,7 @@ title: Python OOP入門指南 (一) ：繼承
 description: 初學 Python 看不懂 class 繼承？這篇用最生活化的範例，帶你一步步理解繼承、__init__ 、self、 super() 的用法。
 slug: python-inheritance-guide2
 date: 2025-05-25 11:00:00+0000
-image: python_inheritance.png
+image: cover-mist.jpg
 categories:
 - Python
 - 程式設計

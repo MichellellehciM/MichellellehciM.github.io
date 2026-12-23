@@ -4,7 +4,7 @@ title: Python OOP入門指南 (三) ：封裝
 description: 初學 Python 的 OOP 概念看不懂？這篇文章用實際生活例子，幫你搞懂什麼是封裝（Encapsulation）以及為什麼這麼重要。
 slug: python-encapsulation-guide
 date: 2025-05-25 14:00:00+0000
-image: cover-mist.jpg
+image: cover-poster.jpg
 categories:
 
 - Python

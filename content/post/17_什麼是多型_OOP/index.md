@@ -4,7 +4,7 @@ title: Python OOP入門指南 (四) ：多型
 description: 本篇帶你從零理解 Python 的 OOP 多型（Polymorphism）觀念，透過簡單範例幫助新手掌握同名不同行為的技巧。
 slug: python-polymorphism-guide
 date: 2025-05-27 10:00:00+0000
-image: cover-mist.jpg
+image: cover-poster.jpg
 categories:
 - Python
 - 程式設計

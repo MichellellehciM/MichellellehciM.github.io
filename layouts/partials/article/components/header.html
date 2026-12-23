@@ -1,0 +1,21 @@
+{{- $image := partialCached "helper/image" (dict "Context" . "Type" "article") .RelPermalink "article" -}}
+<header class="article-header story-header">
+    {{ if $image.exists }}
+    <div class="story-cover">
+        {{ with $image.resource }}
+            {{- $s := .Resize "600x" -}}{{- $l := .Resize "1200x" -}}
+            <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 600w, {{ $l.RelPermalink }} 1200w" sizes="(min-width: 768px) 320px, 100vw" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="">
+        {{ else }}
+            <img src="{{ $image.permalink }}" alt="">
+        {{ end }}
+    </div>
+    {{ end }}
+    <div class="story-heading">
+        <div class="story-meta">
+            {{ range .GetTerms "categories" }}<a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+        </div>
+        <h1 class="story-title">{{ .Title }}</h1>
+        {{ with .Params.description }}<p class="story-lead">{{ . }}</p>{{ end }}
+    </div>
+</header>

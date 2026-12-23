@@ -3,7 +3,7 @@ title: Git 和 GitHub 的區別？以及那些你不知道的冷知識！
 description: 剛學程式設計、網站開發時，你一定會聽到「Git」和「GitHub」這兩個名詞。它們常常一起出現，但其實用途和定位完全不一樣。這篇文章用白話文帶你理解兩者差異，幫助你快速搞懂為什麼學會「Git」和「GitHub」超重要！
 slug: git-vs-github
 date: 2025-06-25 10:00:00+0000
-image: cover-mist.jpg
+image: cover-poster.jpg
 categories:
 - 版本控制
 - 程式設計

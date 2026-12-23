@@ -1,0 +1,20 @@
+{{ define "main" }}
+    {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
+    {{ $notHidden := where .Site.RegularPages "Params.hidden" "!=" true }}
+    {{ $pag := .Paginate ($pages | intersect $notHidden) }}
+
+    <nav class="topic-bar" aria-label="文章分類">
+        {{ range first 8 .Site.Taxonomies.categories.ByCount }}
+            <a class="pill" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+        {{ end }}
+    </nav>
+
+    <section class="article-list poster-grid">
+        {{ range $pag.Pages }}
+            {{ partial "article-list/default" . }}
+        {{ end }}
+    </section>
+
+    {{- partial "pagination.html" . -}}
+    {{- partial "footer/footer" . -}}
+{{ end }}

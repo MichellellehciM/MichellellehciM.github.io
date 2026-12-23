@@ -15,7 +15,7 @@ hasCJKLanguage = true
 disqusShortname = "michelle-theme"
 
 [pagination]
-pagerSize = 9
+pagerSize = 12
 
 
 [[module.imports]]

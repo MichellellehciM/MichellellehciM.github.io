@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Django REST Framework on Tomatos's Cat</title><link>https://michellellehcim.github.io/tags/django-rest-framework/</link><description>Recent content in Django REST Framework on Tomatos's Cat</description><generator>Hugo -- gohugo.io</generator><language>zh-tw</language><lastBuildDate>Fri, 20 Jun 2025 10:00:00 +0800</lastBuildDate><atom:link href="https://michellellehcim.github.io/tags/django-rest-framework/index.xml" rel="self" type="application/rss+xml"/><item><title>什麼是 API、REST、RESTful API？一次搞懂概念與實作原則</title><link>https://michellellehcim.github.io/p/what-is-restful-api/</link><pubDate>Fri, 20 Jun 2025 10:00:00 +0800</pubDate><guid>https://michellellehcim.github.io/p/what-is-restful-api/</guid><description>&lt;img src="https://michellellehcim.github.io/p/what-is-restful-api/restful_api_guide.png" alt="Featured image of post 什麼是 API、REST、RESTful API？一次搞懂概念與實作原則" />&lt;hr>
+&lt;h2 id="什麼是-api">什麼是 API？
+&lt;/h2>&lt;p>&lt;strong>API（Application Programming Interface）&lt;/strong> 是「應用程式之間溝通的橋樑」。&lt;/p>
+&lt;p>📦 比喻：&lt;/p>
+&lt;ul>
+&lt;li>你 = 使用者（前端）&lt;/li>
+&lt;li>店員 = API&lt;/li>
+&lt;li>廚房 = 後端邏輯/資料庫&lt;/li>
+&lt;/ul>
+&lt;p>你只需要點餐（呼叫 API），店員會幫你處理後台的事情，然後回你食物（資料）！&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>(注意) API 不等於 REST，REST 是一種設計 API 的風格。&lt;/strong>&lt;/p>
+&lt;/blockquote>
+&lt;hr>
+&lt;h2 id="什麼是-rest">什麼是 REST？
+&lt;/h2>&lt;p>&lt;strong>REST（REpresentational State Transfer）&lt;/strong> 是一種設計 API 的「規範」與「風格」，鼓勵使用「HTTP 方法 + 有語意的資源路徑（URL）」來操作資料。&lt;/p>
+&lt;p>REST 的資源設計非常直覺，例如：&lt;/p>
+&lt;ul>
+&lt;li>&lt;code>/users/&lt;/code> 表示所有使用者&lt;/li>
+&lt;li>&lt;code>/users/1/&lt;/code> 表示 ID=1 的使用者&lt;/li>
+&lt;li>&lt;code>/posts/5/comments/&lt;/code> 表示第 5 篇貼文的留言&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h2 id="什麼是-restful-api">什麼是 RESTful API？
+&lt;/h2>&lt;p>當你設計的 API 遵循 REST 的風格，就可以稱它為 &lt;strong>RESTful API&lt;/strong>。&lt;/p>
+&lt;h3 id="特徵">特徵：
+&lt;/h3>&lt;ul>
+&lt;li>路徑是「名詞」不是「動詞」
+✅ &lt;code>/users/1/&lt;/code>（好）
+❌ &lt;code>/getUserById?id=1&lt;/code>（壞）&lt;/li>
+&lt;li>行為交給 HTTP 方法（GET、POST、PUT、DELETE）&lt;/li>
+&lt;li>每次請求都是獨立的（Stateless）&lt;/li>
+&lt;li>回傳 JSON 格式資料（通常）&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h2 id="http-方法與-rest-api-對應表">HTTP 方法與 REST API 對應表
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>功能&lt;/th>
+&lt;th>HTTP 方法&lt;/th>
+&lt;th>路徑範例&lt;/th>
+&lt;th>操作說明&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>查詢全部&lt;/td>
+&lt;td>&lt;code>GET&lt;/code>&lt;/td>
+&lt;td>&lt;code>/api/users/&lt;/code>&lt;/td>
+&lt;td>查詢所有使用者&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>查詢單筆&lt;/td>
+&lt;td>&lt;code>GET&lt;/code>&lt;/td>
+&lt;td>&lt;code>/api/users/1/&lt;/code>&lt;/td>
+&lt;td>查詢 ID=1 的使用者&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>新增資料&lt;/td>
+&lt;td>&lt;code>POST&lt;/code>&lt;/td>
+&lt;td>&lt;code>/api/users/&lt;/code>&lt;/td>
+&lt;td>建立新使用者&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>完整更新&lt;/td>
+&lt;td>&lt;code>PUT&lt;/code>&lt;/td>
+&lt;td>&lt;code>/api/users/1/&lt;/code>&lt;/td>
+&lt;td>完全覆蓋使用者資料&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>局部更新&lt;/td>
+&lt;td>&lt;code>PATCH&lt;/code>&lt;/td>
+&lt;td>&lt;code>/api/users/1/&lt;/code>&lt;/td>
+&lt;td>只更新部分欄位&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>刪除資料&lt;/td>
+&lt;td>&lt;code>DELETE&lt;/code>&lt;/td>
+&lt;td>&lt;code>/api/users/1/&lt;/code>&lt;/td>
+&lt;td>刪除該使用者&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="rest-的核心設計原則簡化版">REST 的核心設計原則簡化版
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>原則名稱&lt;/th>
+&lt;th>白話說明&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>Client-Server&lt;/strong>&lt;/td>
+&lt;td>前後端分離，分工明確&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Stateless&lt;/strong>&lt;/td>
+&lt;td>每次請求都自帶資料，伺服器不會記住你&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Cacheable&lt;/strong>&lt;/td>
+&lt;td>可以快取的 API 要能標示出來&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Uniform Interface&lt;/strong>&lt;/td>
+&lt;td>使用統一的 URL + 方法設計資源（核心）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Layered System&lt;/strong>&lt;/td>
+&lt;td>前端不需知道後端架構幾層&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>Code on Demand&lt;/strong>&lt;/td>
+&lt;td>可選：伺服器可以傳 JS 給前端執行（較少用）&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="django-rest-api-對照範例">Django REST API 對照範例
+&lt;/h2>&lt;h3 id="-傳統-django-表單方式">✅ 傳統 Django 表單方式
+&lt;/h3>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="nd">@require_POST&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="k">def&lt;/span> &lt;span class="nf">create_user&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">request&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">form&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">UserForm&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">request&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">POST&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 從表單 POST 資料建立表單實例&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">if&lt;/span> &lt;span class="n">form&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">is_valid&lt;/span>&lt;span class="p">():&lt;/span> &lt;span class="c1"># 驗證欄位是否合法&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">form&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">save&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># 寫入資料庫&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="n">redirect&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;users:index&amp;#34;&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 成功後重新導向到其他頁面&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;h3 id="-restful-api使用-django-rest-framework">✅ RESTful API（使用 Django REST Framework）
+&lt;/h3>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="nd">@api_view&lt;/span>&lt;span class="p">([&lt;/span>&lt;span class="s2">&amp;#34;POST&amp;#34;&lt;/span>&lt;span class="p">])&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="k">def&lt;/span> &lt;span class="nf">create_user&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">request&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">serializer&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">UserSerializer&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">data&lt;/span>&lt;span class="o">=&lt;/span>&lt;span class="n">request&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">data&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 從 JSON 資料建立序列化器&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">if&lt;/span> &lt;span class="n">serializer&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">is_valid&lt;/span>&lt;span class="p">():&lt;/span> &lt;span class="c1"># 驗證資料格式與規則&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">serializer&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">save&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># 將資料存入資料庫&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="n">Response&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">serializer&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">data&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">status&lt;/span>&lt;span class="o">=&lt;/span>&lt;span class="mi">201&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 回傳 JSON 資料與 HTTP 狀態碼&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;h2 id="新手常見問題-qa">新手常見問題 Q&amp;amp;A
+&lt;/h2>&lt;h3 id="q1restful-api-一定要用-json-嗎">Q1：RESTful API 一定要用 JSON 嗎？
+&lt;/h3>&lt;p>不是一定要，但 JSON 是最常見、跨平台友善、前端也好處理的格式。&lt;/p>
+&lt;h3 id="q2rest-是一種技術嗎">Q2：REST 是一種技術嗎？
+&lt;/h3>&lt;p>不是，它是 API 的設計「風格」，不是一種程式語言或框架。&lt;/p>
+&lt;h3 id="q3http-是-rest-的一部分嗎">Q3：HTTP 是 REST 的一部分嗎？
+&lt;/h3>&lt;p>不是從屬關係，REST 通常是用 HTTP 實作而成。&lt;/p>
+&lt;h3 id="q4什麼是副作用為什麼要避免在-get-中發生">Q4：什麼是副作用？為什麼要避免在 GET 中發生？
+&lt;/h3>&lt;p>副作用是指「會改變資料或狀態的行為」，例如新增、刪除或更新資料。REST 規範建議 GET 請求&lt;strong>只能讀取資料&lt;/strong>，若 GET 執行寫入或刪除，可能導致安全風險與重複操作問題。&lt;/p>
+&lt;h3 id="q5restful-api-的命名方式有什麼好處">Q5：RESTful API 的命名方式有什麼好處？
+&lt;/h3>&lt;p>使用資源導向的 URL（如 &lt;code>/users/1/&lt;/code>）搭配 HTTP 方法，可以讓 API 結構一致、語意清楚，利於維護與團隊溝通，也方便前端或第三方串接理解行為。&lt;/p>
+&lt;hr>
+&lt;h2 id="總結">總結
+&lt;/h2>&lt;blockquote>
+&lt;p>RESTful API 是一種讓前後端（或服務與服務之間）能夠透過 HTTP 協定交換資料的設計風格。
+它通常用 JSON 傳輸資料，搭配像 GET / POST / PUT / DELETE 等標準 HTTP 方法，簡潔、清楚、可擴充。&lt;/p>
+&lt;/blockquote>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>名詞&lt;/th>
+&lt;th>定義&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>API&lt;/strong>&lt;/td>
+&lt;td>應用程式之間的溝通橋樑&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>REST&lt;/strong>&lt;/td>
+&lt;td>設計 API 的風格與原則&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>RESTful API&lt;/strong>&lt;/td>
+&lt;td>遵循 REST 原則設計的 API&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>HTTP 方法&lt;/strong>&lt;/td>
+&lt;td>操作 API 所用的語法（如 GET、POST）&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="-腦力激盪你學會了嗎">💬 腦力激盪：你學會了嗎？
+&lt;/h2>&lt;ol>
+&lt;li>
+&lt;p>你覺得哪一個 URL 設計比較符合 REST 原則？&lt;/p>
+&lt;ul>
+&lt;li>A. &lt;code>/getUserById?id=3&lt;/code>&lt;/li>
+&lt;li>B. &lt;code>/users/3/&lt;/code>&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>
+&lt;p>如果要刪除 ID 為 10 的留言，你會：&lt;/p>
+&lt;ul>
+&lt;li>A. 用 &lt;code>POST /deleteComment/10&lt;/code>&lt;/li>
+&lt;li>B. 用 &lt;code>DELETE /comments/10/&lt;/code>&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;/ol>
+&lt;p>歡迎留言你的答案，讓我們一起練習！&lt;/p>
+&lt;hr>
+&lt;p>(答案)&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>&lt;/th>
+&lt;th>正確選項&lt;/th>
+&lt;th>原因說明&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>1&lt;/td>
+&lt;td>&lt;strong>B. &lt;code>/users/3/&lt;/code>&lt;/strong>&lt;/td>
+&lt;td>RESTful 設計強調「資源導向」，應以名詞 &lt;code>/users/&lt;/code> 表示資源，以 &lt;code>/3/&lt;/code> 表示具體某個實體，不應使用動詞如 &lt;code>getUserById&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>2&lt;/td>
+&lt;td>&lt;strong>B. &lt;code>DELETE /comments/10/&lt;/code>&lt;/strong>&lt;/td>
+&lt;td>RESTful API 應使用 HTTP 方法語意表達動作，如刪除操作就使用 &lt;code>DELETE&lt;/code>，不應用 &lt;code>POST&lt;/code> + 動詞路徑去模擬&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;p>END&lt;/p></description></item></channel></rss>

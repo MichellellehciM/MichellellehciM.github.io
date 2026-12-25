@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Docstring on Tomatos's Cat</title><link>https://michellellehcim.github.io/tags/docstring/</link><description>Recent content in Docstring on Tomatos's Cat</description><generator>Hugo -- gohugo.io</generator><language>zh-tw</language><lastBuildDate>Thu, 28 Nov 2024 10:00:00 +0000</lastBuildDate><atom:link href="https://michellellehcim.github.io/tags/docstring/index.xml" rel="self" type="application/rss+xml"/><item><title>Python 註解與 Docstring 新手入門指南：寫出有說明的程式</title><link>https://michellellehcim.github.io/p/python-comment-docstring-guide/</link><pubDate>Thu, 28 Nov 2024 10:00:00 +0000</pubDate><guid>https://michellellehcim.github.io/p/python-comment-docstring-guide/</guid><description>&lt;img src="https://michellellehcim.github.io/p/python-comment-docstring-guide/python_comment_docstring.png" alt="Featured image of post Python 註解與 Docstring 新手入門指南：寫出有說明的程式" />&lt;h1 id="python-註解與-docstring-新手教學指南">Python 註解與 Docstring 新手教學指南
+&lt;/h1>&lt;p>在寫程式的過程中，「讓別人（包括未來的自己）看得懂」比你想得還重要！&lt;br>
+學會 &lt;strong>註解（comment）&lt;/strong> 和 &lt;strong>說明文件（docstring）&lt;/strong> 是寫出&lt;strong>可讀、可維護&lt;/strong>程式碼的第一步。&lt;/p>
+&lt;hr>
+&lt;h2 id="什麼是註解comment">什麼是註解（Comment）？
+&lt;/h2>&lt;p>註解是 &lt;strong>不會被 Python 執行&lt;/strong> 的文字，通常用來解釋程式邏輯、標註重點、提醒未來的自己或團隊。&lt;/p>
+&lt;h3 id="寫法語法">寫法語法：
+&lt;/h3>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># 這是一行註解&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">x&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="mi">10&lt;/span> &lt;span class="c1"># 註解也可以寫在程式碼後方&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;h3 id="快速註解技巧適用多數編輯器">快速註解技巧（適用多數編輯器）：
+&lt;/h3>&lt;ul>
+&lt;li>&lt;strong>Windows / Linux&lt;/strong>：&lt;code>Ctrl + /&lt;/code>&lt;/li>
+&lt;li>&lt;strong>macOS&lt;/strong>：&lt;code>Command + /&lt;/code>&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h2 id="什麼是-docstring說明文件">什麼是 Docstring（說明文件）？
+&lt;/h2>&lt;p>Docstring 是寫給 &lt;strong>函式、類別、模組&lt;/strong> 的內建文字說明，它不是普通的註解，而是&lt;strong>可以被程式存取的說明內容&lt;/strong>。&lt;/p>
+&lt;h3 id="語法">語法：
+&lt;/h3>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">def&lt;/span> &lt;span class="nf">greet&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">name&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="s2">&amp;#34;&amp;#34;&amp;#34;
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 傳入名字並回傳問候語。
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> &amp;#34;&amp;#34;&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="sa">f&lt;/span>&lt;span class="s2">&amp;#34;Hello, &lt;/span>&lt;span class="si">{&lt;/span>&lt;span class="n">name&lt;/span>&lt;span class="si">}&lt;/span>&lt;span class="s2">!&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>你可以使用三個雙引號 &lt;code>&amp;quot;&amp;quot;&amp;quot; ... &amp;quot;&amp;quot;&amp;quot;&lt;/code> 或三個單引號 &lt;code>''' ... '''&lt;/code> 包住說明。&lt;/p>
+&lt;hr>
+&lt;h2 id="comment-與-docstring-差在哪">Comment 與 Docstring 差在哪？
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>功能&lt;/th>
+&lt;th>Comment&lt;/th>
+&lt;th>Docstring&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>用途&lt;/td>
+&lt;td>解釋程式邏輯&lt;/td>
+&lt;td>說明函式 / 類別 / 模組用途&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>寫法&lt;/td>
+&lt;td>&lt;code>#&lt;/code> 開頭&lt;/td>
+&lt;td>&lt;code>&amp;quot;&amp;quot;&amp;quot;文字&amp;quot;&amp;quot;&amp;quot;&lt;/code> 或 &lt;code>'''文字'''&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>位置&lt;/td>
+&lt;td>任意&lt;/td>
+&lt;td>僅能放在&lt;strong>定義之後&lt;/strong>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>是否可透過程式存取&lt;/td>
+&lt;td>❌ 否&lt;/td>
+&lt;td>✅ 可用 &lt;code>help()&lt;/code> 或 &lt;code>.__doc__&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="使用-docstring-的好處">使用 Docstring 的好處
+&lt;/h2>&lt;ol>
+&lt;li>可用 &lt;code>help()&lt;/code> 查詢說明&lt;/li>
+&lt;li>自動生成 API 文件&lt;/li>
+&lt;li>團隊更容易理解彼此的程式碼&lt;/li>
+&lt;/ol>
+&lt;h3 id="範例">範例：
+&lt;/h3>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt"> 1
+&lt;/span>&lt;span class="lnt"> 2
+&lt;/span>&lt;span class="lnt"> 3
+&lt;/span>&lt;span class="lnt"> 4
+&lt;/span>&lt;span class="lnt"> 5
+&lt;/span>&lt;span class="lnt"> 6
+&lt;/span>&lt;span class="lnt"> 7
+&lt;/span>&lt;span class="lnt"> 8
+&lt;/span>&lt;span class="lnt"> 9
+&lt;/span>&lt;span class="lnt">10
+&lt;/span>&lt;span class="lnt">11
+&lt;/span>&lt;span class="lnt">12
+&lt;/span>&lt;span class="lnt">13
+&lt;/span>&lt;span class="lnt">14
+&lt;/span>&lt;span class="lnt">15
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">def&lt;/span> &lt;span class="nf">add&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">a&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">b&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="s2">&amp;#34;&amp;#34;&amp;#34;
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 回傳 a + b 的結果。
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 參數:
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> a (int or float): 數值1
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> b (int or float): 數值2
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 回傳:
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 整數或浮點數
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> &amp;#34;&amp;#34;&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="n">a&lt;/span> &lt;span class="o">+&lt;/span> &lt;span class="n">b&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">add&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="vm">__doc__&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">help&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">add&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;h2 id="-docstring-標準寫法建議推薦">🧑‍🏫 Docstring 標準寫法建議（推薦）
+&lt;/h2>&lt;p>可以參考 &lt;a class="link" href="https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings" target="_blank" rel="noopener"
+>Google Python Style Guide&lt;/a>，以下是建議格式：&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt"> 1
+&lt;/span>&lt;span class="lnt"> 2
+&lt;/span>&lt;span class="lnt"> 3
+&lt;/span>&lt;span class="lnt"> 4
+&lt;/span>&lt;span class="lnt"> 5
+&lt;/span>&lt;span class="lnt"> 6
+&lt;/span>&lt;span class="lnt"> 7
+&lt;/span>&lt;span class="lnt"> 8
+&lt;/span>&lt;span class="lnt"> 9
+&lt;/span>&lt;span class="lnt">10
+&lt;/span>&lt;span class="lnt">11
+&lt;/span>&lt;span class="lnt">12
+&lt;/span>&lt;span class="lnt">13
+&lt;/span>&lt;span class="lnt">14
+&lt;/span>&lt;span class="lnt">15
+&lt;/span>&lt;span class="lnt">16
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">def&lt;/span> &lt;span class="nf">divide&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">x&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">y&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="s2">&amp;#34;&amp;#34;&amp;#34;
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 回傳 x 除以 y 的結果。
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 參數:
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> x (float): 被除數
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> y (float): 除數，不能為 0
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 回傳:
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> float: 商數結果
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 範例:
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> &amp;gt;&amp;gt;&amp;gt; divide(10, 2)
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 5.0
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> &amp;#34;&amp;#34;&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="n">x&lt;/span> &lt;span class="o">/&lt;/span> &lt;span class="n">y&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;h2 id="docstring-也能用在類別中">Docstring 也能用在類別中！
+&lt;/h2>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;span class="lnt">7
+&lt;/span>&lt;span class="lnt">8
+&lt;/span>&lt;span class="lnt">9
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">Animal&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="s2">&amp;#34;&amp;#34;&amp;#34;
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> 動物基礎類別，定義所有動物的共用邏輯。
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="s2"> &amp;#34;&amp;#34;&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="fm">__init__&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">name&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">name&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">name&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">a&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">Animal&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;Dog&amp;#34;&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">Animal&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="vm">__doc__&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;h2 id="-docstring-撰寫小技巧">💡 Docstring 撰寫小技巧
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>技巧&lt;/th>
+&lt;th>說明&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>✅ 放在定義後的第一行&lt;/td>
+&lt;td>否則不會被辨識為 docstring&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>✅ 使用完整句子&lt;/td>
+&lt;td>可幫助他人快速理解功能用途&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>✅ 可搭配 IDE 自動補全&lt;/td>
+&lt;td>好維護又易閱讀&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>❌ 不要寫成純註解&lt;/td>
+&lt;td>&lt;code>#&lt;/code> 開頭不會被當作 docstring&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="互動式小測驗你掌握了嗎">互動式小測驗！你掌握了嗎？
+&lt;/h2>&lt;p>1️⃣ 以下哪個是合法的 Python 註解？&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># 這是註解 &lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="o">//&lt;/span> &lt;span class="n">這是&lt;/span> &lt;span class="n">C&lt;/span> &lt;span class="n">語言註解&lt;/span>&lt;span class="err">？&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="o">/*&lt;/span> &lt;span class="n">這是&lt;/span> &lt;span class="n">Java&lt;/span> &lt;span class="n">的寫法&lt;/span>&lt;span class="err">？&lt;/span> &lt;span class="o">*/&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>2️⃣ Docstring 一定只能使用 &lt;code>&amp;quot;&amp;quot;&amp;quot;&lt;/code> 嗎？可以用什麼取代？&lt;/p>
+&lt;p>3️⃣ 如何查詢某個函式的 docstring 說明？&lt;/p>
+&lt;p>4️⃣ 請用 Docstring 寫一個 &lt;code>say_hi(name)&lt;/code> 函式的說明。&lt;/p>
+&lt;hr>
+&lt;h2 id="小結">小結
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>工具&lt;/th>
+&lt;th>用途&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>#&lt;/code>&lt;/td>
+&lt;td>註解，說明程式邏輯&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>&amp;quot;&amp;quot;&amp;quot;...&amp;quot;&amp;quot;&amp;quot;&lt;/code>&lt;/td>
+&lt;td>docstring，說明函式或類別用途&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>help(obj)&lt;/code>&lt;/td>
+&lt;td>查詢對象的 docstring&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>. __doc__&lt;/code>&lt;/td>
+&lt;td>直接取得 docstring 字串&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="腦力激盪">腦力激盪
+&lt;/h2>&lt;blockquote>
+&lt;p>你在寫程式時有習慣加上註解或 docstring 嗎？你認為它們在團隊合作或未來維護上能發揮什麼效果呢？歡迎留言一起討論～&lt;/p>
+&lt;/blockquote>
+&lt;hr></description></item></channel></rss>

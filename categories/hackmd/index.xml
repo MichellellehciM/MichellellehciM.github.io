@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>HackMD on Tomatos's Cat</title><link>https://michellellehcim.github.io/categories/hackmd/</link><description>Recent content in HackMD on Tomatos's Cat</description><generator>Hugo -- gohugo.io</generator><language>zh-tw</language><lastBuildDate>Tue, 15 Oct 2024 18:00:00 +0000</lastBuildDate><atom:link href="https://michellellehcim.github.io/categories/hackmd/index.xml" rel="self" type="application/rss+xml"/><item><title>基礎Markdown語法</title><link>https://michellellehcim.github.io/p/intro-markdown-basic/</link><pubDate>Tue, 15 Oct 2024 18:00:00 +0000</pubDate><guid>https://michellellehcim.github.io/p/intro-markdown-basic/</guid><description>&lt;img src="https://michellellehcim.github.io/p/intro-markdown-basic/markdown%E8%AA%9E%E6%B3%95_%E5%85%A5%E9%96%80%E7%AF%87.png" alt="Featured image of post 基礎Markdown語法" />&lt;blockquote>
+&lt;p>先到HackMD &lt;a class="link" href="https://hackmd.io/" target="_blank" rel="noopener"
+>https://hackmd.io/&lt;/a> 註冊一個帳號, 登入後左上角直接點選 &lt;code>+ Create note&lt;/code> 就可以開始寫筆記了 ~&lt;/p>
+&lt;/blockquote>
+&lt;blockquote>
+&lt;p>&lt;strong>以下是我整理的常用MD語法:&lt;/strong>&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="1-標題-heading--使用--符號來表示標題層級">1. 標題 (Heading) : 使用 &lt;code>#&lt;/code> 符號來表示標題層級
+&lt;/h2>&lt;p># 標題一&lt;/p>
+&lt;p>## 標題二&lt;/p>
+&lt;p>### 標題三&lt;/p>
+&lt;p>#### 標題四&lt;/p>
+&lt;p>##### 標題五&lt;/p>
+&lt;p>###### 標題六&lt;/p>
+&lt;h1 id="標題一">標題一
+&lt;/h1>&lt;h2 id="標題二">標題二
+&lt;/h2>&lt;h3 id="標題三">標題三
+&lt;/h3>&lt;h4 id="標題四">標題四
+&lt;/h4>&lt;h5 id="標題五">標題五
+&lt;/h5>&lt;h6 id="標題六">標題六
+&lt;/h6>&lt;hr>
+&lt;h2 id="2-粗體字-文字的前後都加上">2. 粗體字: 文字的前後都加上&lt;code>**&lt;/code>
+&lt;/h2>&lt;p>這是**粗體文字**&lt;/p>
+&lt;p>這是 &lt;strong>粗體文字&lt;/strong>&lt;/p>
+&lt;h2 id="3-斜體字-文字的前後都加上">3. 斜體字: 文字的前後都加上&lt;code>*&lt;/code>
+&lt;/h2>&lt;p>這是*斜體文字*&lt;/p>
+&lt;p>這是&lt;em>斜體文字&lt;/em>&lt;/p>
+&lt;h2 id="4-刪除線-文字的前後都加上">4. 刪除線: 文字的前後都加上&lt;code>~~&lt;/code>
+&lt;/h2>&lt;p>這是~~刪除線~~&lt;/p>
+&lt;p>這是&lt;del>刪除線&lt;/del>&lt;/p>
+&lt;h2 id="5-無序清單-項目前面使用---或--或--作為開頭">5. 無序清單: 項目前面使用 &lt;code>-&lt;/code> 或 &lt;code>+&lt;/code> 或 &lt;code>*&lt;/code> 作為開頭
+&lt;/h2>&lt;p>- 項目 1 &lt;br>
+- 項目 2 &lt;br>
+* 項目 3 &lt;br>
+* 項目 4 &lt;br>
++ 項目 5 &lt;br>
++ 項目 6 &lt;br>&lt;/p>
+&lt;p>會自動縮排 &amp;amp; 分段如下:&lt;/p>
+&lt;ul>
+&lt;li>項目 1&lt;/li>
+&lt;li>項目 2&lt;/li>
+&lt;/ul>
+&lt;ul>
+&lt;li>項目 3&lt;/li>
+&lt;li>項目 4&lt;/li>
+&lt;/ul>
+&lt;ul>
+&lt;li>項目 5&lt;/li>
+&lt;li>項目 6&lt;/li>
+&lt;/ul>
+&lt;h2 id="６-有序清單-項目前面直接使用-數字作為開頭">６. 有序清單: 項目前面直接使用 &lt;code>數字+.&lt;/code>作為開頭
+&lt;/h2>&lt;p>1. 項目 1 &lt;br>
+2. 項目 2&lt;/p>
+&lt;p>會自動縮排如下:&lt;/p>
+&lt;ol>
+&lt;li>項目 1 &lt;br>&lt;/li>
+&lt;li>項目 2 &lt;br>&lt;/li>
+&lt;/ol>
+&lt;h2 id="7-超連結-語法文字網址">7. 超連結: 語法&lt;code>[文字](網址)&lt;/code>
+&lt;/h2>&lt;p>[Google](https://www.google.com)&lt;/p>
+&lt;p>會變成:&lt;/p>
+&lt;p>&lt;a class="link" href="https://www.google.com" target="_blank" rel="noopener"
+>Google&lt;/a>&lt;/p>
+&lt;h2 id="8-圖片-語法-替代文字圖片網址">8. 圖片: 語法 &lt;code>![替代文字](圖片網址)&lt;/code>
+&lt;/h2>&lt;p>![Markdown Logo](https://markdown-here.com/img/icon256.png)
+&lt;/p>
+&lt;p>會變成:&lt;/p>
+&lt;p>&lt;img src="https://markdown-here.com/img/icon256.png"
+loading="lazy"
+alt="Markdown Logo"
+>&lt;/p>
+&lt;h2 id="9-分隔線-輸入----或--一定要連續輸入3個或3個以上才有效">9. 分隔線: 輸入&lt;code>---&lt;/code> 或 &lt;code>***&lt;/code> (一定要連續輸入3個或3個以上才有效)
+&lt;/h2>&lt;p>--- (或 ***)&lt;/p>
+&lt;p>會變成:&lt;/p>
+&lt;hr>
+&lt;h2 id="10-引用-語法--文字">10. 引用: 語法 &lt;code>&amp;gt; 文字&lt;/code>
+&lt;/h2>&lt;p>&amp;gt; 學程式好好玩&lt;/p>
+&lt;p>會變成:&lt;/p>
+&lt;blockquote>
+&lt;p>學程式好好玩&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="11-程式碼單行-程式碼前後加上--">11. 程式碼(單行): 程式碼前後加上&lt;code>`&lt;/code>
+&lt;/h2>&lt;p>&lt;strong>(需要注意: &lt;code>`&lt;/code> 是在鍵盤最左上角, 和波浪 &lt;code>~&lt;/code> 是同個鍵)&lt;/strong>&lt;/p>
+&lt;p>`console.log(&amp;lsquo;Hello, world!&amp;rsquo;) `&lt;/p>
+&lt;p>會變成:&lt;/p>
+&lt;p>&lt;code>console.log('Hello, world!')&lt;/code>&lt;/p>
+&lt;h2 id="12-程式碼多行-程式碼前後加上--">12. 程式碼(多行): 程式碼前後加上&lt;code>```&lt;/code>
+&lt;/h2>&lt;p>可以指定要哪一種程式語言，例如javascript&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-javascript" data-lang="javascript">&lt;span class="line">&lt;span class="cl">&lt;span class="sb">```javascript
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="sb">function sayHello() {
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="sb"> console.log(&amp;#39;Hello, world!&amp;#39;);
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="sb">}
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="sb">```&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>會變成:&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-javascript" data-lang="javascript">&lt;span class="line">&lt;span class="cl">&lt;span class="kd">function&lt;/span> &lt;span class="nx">sayHello&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="p">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nx">console&lt;/span>&lt;span class="p">.&lt;/span>&lt;span class="nx">log&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s1">&amp;#39;Hello, world!&amp;#39;&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="p">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;h2 id="13-表格-使用--和---建立表格">13. 表格: 使用 &lt;code>|&lt;/code> 和 &lt;code>-&lt;/code> 建立表格
+&lt;/h2>&lt;pre>&lt;code>| 標題 1 | 標題 2 |
+|----------|----------|
+| 內容 1 | 內容 2 |
+| 內容 3 | 內容 4 |
+&lt;/code>&lt;/pre>
+&lt;p>會變成以下:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>標題 1&lt;/th>
+&lt;th>標題 2&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>內容 1&lt;/td>
+&lt;td>內容 2&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>內容 3&lt;/td>
+&lt;td>內容 4&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="14-任務清單-語法-----或-x">14. 任務清單: 語法 &lt;code>-&lt;/code> , &lt;code>[]&lt;/code> 或 &lt;code>[x]&lt;/code>
+&lt;/h2>&lt;pre>&lt;code>- [x] 已完成項目
+- [ ] 未完成項目
+&lt;/code>&lt;/pre>
+&lt;p>會顯示:&lt;/p>
+&lt;ul>
+&lt;li>&lt;input checked="" disabled="" type="checkbox"> 已完成項目&lt;/li>
+&lt;li>&lt;input disabled="" type="checkbox"> 未完成項目&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;hr>
+&lt;p>&lt;strong>恭喜你已經學會基礎Markdown語法，是不是很簡單呢~&lt;/strong>&lt;/p></description></item></channel></rss>

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>類別與物件 on Tomatos's Cat</title><link>https://michellellehcim.github.io/tags/%E9%A1%9E%E5%88%A5%E8%88%87%E7%89%A9%E4%BB%B6/</link><description>Recent content in 類別與物件 on Tomatos's Cat</description><generator>Hugo -- gohugo.io</generator><language>zh-tw</language><lastBuildDate>Thu, 01 May 2025 10:00:00 +0800</lastBuildDate><atom:link href="https://michellellehcim.github.io/tags/%E9%A1%9E%E5%88%A5%E8%88%87%E7%89%A9%E4%BB%B6/index.xml" rel="self" type="application/rss+xml"/><item><title>Python 靜態方法（@staticmethod）新手教學：什麼時候該用？</title><link>https://michellellehcim.github.io/p/python-staticmethod-guide/</link><pubDate>Thu, 01 May 2025 10:00:00 +0800</pubDate><guid>https://michellellehcim.github.io/p/python-staticmethod-guide/</guid><description>&lt;img src="https://michellellehcim.github.io/p/python-staticmethod-guide/python_staticmethod_guide.png" alt="Featured image of post Python 靜態方法（@staticmethod）新手教學：什麼時候該用？" />&lt;p>在學 Python 類別的時候，你可能會遇到這樣的寫法：&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">MathTool&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@staticmethod&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">add&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">x&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">y&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="n">x&lt;/span> &lt;span class="o">+&lt;/span> &lt;span class="n">y&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>咦？這段程式碼怎麼沒有 self 或 cls 呢？這就是 &lt;strong>靜態方法（static method）&lt;/strong> 的特色。&lt;/p>
+&lt;hr>
+&lt;h2 id="什麼是-static-method">什麼是 static method？
+&lt;/h2>&lt;p>@staticmethod 是一種定義在「類別中」但 &lt;strong>不需要依賴實例或類別本身&lt;/strong> 的方法。&lt;/p>
+&lt;p>簡單說：「它只是剛好寫在 class 裡的普通函式」。&lt;/p>
+&lt;hr>
+&lt;h2 id="一般方法--vs--staticmethod">一般方法 vs staticmethod
+&lt;/h2>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;span class="lnt">7
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">Dog&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">bark&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">):&lt;/span> &lt;span class="c1"># 一般方法（會自動接收 self 參數）&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;汪&amp;#34;&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">dog&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">Dog&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># 建立 Dog 類別的實例&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">dog&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">bark&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># 汪 (會自動把 dog 當成 self 傳入)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">Dog&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">bark&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># ❌ TypeError ：少了 self → 呼叫失敗&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;span class="lnt">7
+&lt;/span>&lt;span class="lnt">8
+&lt;/span>&lt;span class="lnt">9
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">Dog&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@staticmethod&lt;/span> &lt;span class="c1"># staticmethod 裝飾器&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">greet&lt;/span>&lt;span class="p">():&lt;/span> &lt;span class="c1"># 靜態方法（不需要 self/cls）&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;Hello!&amp;#34;&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">Dog&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">greet&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># Hello!&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">dog&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">Dog&lt;/span>&lt;span class="p">()&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">dog&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">greet&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># 也可以（但不推薦，會讓人以為與物件有關）&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>方法類型&lt;/th>
+&lt;th>是否自動傳入參數&lt;/th>
+&lt;th>第一個參數&lt;/th>
+&lt;th>呼叫方式&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>一般方法&lt;/td>
+&lt;td>✅ 是&lt;/td>
+&lt;td>self&lt;/td>
+&lt;td>dog.bark()&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>靜態方法&lt;/td>
+&lt;td>❌ 否&lt;/td>
+&lt;td>無&lt;/td>
+&lt;td>Dog.greet() or dog.greet()&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="範例工具類別中的靜態方法">範例：工具類別中的靜態方法
+&lt;/h2>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">MathTool&lt;/span>&lt;span class="p">:&lt;/span> &lt;span class="c1">#定義一個類別 MathTool，用來裝一些數學相關的工具方法。&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@staticmethod&lt;/span> &lt;span class="c1"># 靜態方法裝飾器&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">add&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">x&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">y&lt;/span>&lt;span class="p">):&lt;/span> &lt;span class="c1">#接收兩個引數，不需 self&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="n">x&lt;/span> &lt;span class="o">+&lt;/span> &lt;span class="n">y&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># 呼叫靜態方法（類別名.方法名），不需要先建立物件&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">MathTool&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">add&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="mi">5&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="mi">7&lt;/span>&lt;span class="p">))&lt;/span> &lt;span class="c1"># 類別直接呼叫，輸出 12&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;h3 id="為什麼要這樣用">為什麼要這樣用？
+&lt;/h3>&lt;p>因為 add(x, y) 跟這個類別沒有關聯，它只是個通用的小工具。&lt;/p>
+&lt;hr>
+&lt;h2 id="什麼時候該用-staticmethod">什麼時候該用 staticmethod？
+&lt;/h2>&lt;p>使用 @staticmethod 的時機：&lt;/p>
+&lt;ul>
+&lt;li>方法邏輯&lt;strong>不需要使用實例資料（self）&lt;/strong>&lt;/li>
+&lt;li>方法邏輯&lt;strong>不需要使用類別屬性（cls）&lt;/strong>&lt;/li>
+&lt;li>只是單純提供工具功能（像 加法、格式轉換）&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h2 id="-常見錯誤與誤解">❌ 常見錯誤與誤解
+&lt;/h2>&lt;p>沒加 @staticmethod 就直接寫&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">Tool&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">convert&lt;/span>&lt;span class="p">():&lt;/span> &lt;span class="c1"># ❌ 會錯：缺 self&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">pass&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>正確寫法應該是：&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@staticmethod&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">convert&lt;/span>&lt;span class="p">():&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">pass&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;h2 id="新手常見-qa">新手常見 Q&amp;amp;A
+&lt;/h2>&lt;h3 id="q1staticmethod-和-classmethod-有什麼不同">Q1：staticmethod 和 classmethod 有什麼不同？
+&lt;/h3>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>裝飾器&lt;/th>
+&lt;th>傳入參數&lt;/th>
+&lt;th>用途&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>@staticmethod&lt;/td>
+&lt;td>無&lt;/td>
+&lt;td>完全獨立的工具方法&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>@classmethod&lt;/td>
+&lt;td>cls&lt;/td>
+&lt;td>要操作「類別本身」的資料&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h3 id="q2為什麼不直接把函式寫在-class-外面">Q2：為什麼不直接把函式寫在 class 外面？
+&lt;/h3>&lt;p>你可以！不過放在 class 裡面可以：&lt;/p>
+&lt;ul>
+&lt;li>表示這是「這個類別的功能」&lt;/li>
+&lt;li>對讀者來說更組織清楚&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h3 id="q3static-method-可以用物件呼叫嗎">Q3：static method 可以用物件呼叫嗎？
+&lt;/h3>&lt;p>可以，但沒意義。&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="n">m&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">MathTool&lt;/span>&lt;span class="p">()&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">m&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">add&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="mi">2&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="mi">3&lt;/span>&lt;span class="p">))&lt;/span> &lt;span class="c1"># ✅ 可以，但建議直接 MathTool.add(...)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;h2 id="-小挑戰來試試看">🧩 小挑戰：來試試看！
+&lt;/h2>&lt;p>請你自己動手寫一個類別 TextUtils，裡面有一個 @staticmethod 方法 word_count(text)，可以計算一段文字的單字數量。&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">TextUtils&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">word_count&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;hello world! this is python.&amp;#34;&lt;/span>&lt;span class="p">))&lt;/span> &lt;span class="c1"># 應該輸出：5&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;h2 id="總結">總結
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>問題&lt;/th>
+&lt;th>說明&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>static method 是什麼？&lt;/td>
+&lt;td>不需要 self/cls 的類別方法&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>怎麼寫？&lt;/td>
+&lt;td>用 @staticmethod 裝飾器&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>什麼時候用？&lt;/td>
+&lt;td>當你寫的是跟類別/實例無關的功能&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>有什麼好處？&lt;/td>
+&lt;td>更清楚的程式組織、更好維護&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="-腦力激盪你覺得以下哪個方法最適合用-staticmethod">💬 腦力激盪：你覺得以下哪個方法最適合用 @staticmethod？
+&lt;/h2>&lt;p>A. 計算一個帳戶的利息&lt;br>
+B. 驗證輸入的 email 格式&lt;br>
+C. 取得目前登入使用者的資訊&lt;/p>
+&lt;hr>
+&lt;p>(解答)&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>選項&lt;/th>
+&lt;th>說明&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>A. 計算帳戶利息&lt;/td>
+&lt;td>通常需要用到帳戶的餘額等「實例資料」，應使用一般方法（&lt;code>self&lt;/code>）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>B. 驗證 email 格式 ✅&lt;/td>
+&lt;td>純邏輯判斷，不依賴實例或類別屬性，很典型的工具方法&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>C. 取得登入使用者資訊&lt;/td>
+&lt;td>可能需從 session 或系統狀態中取資料，通常會用 class method 或其他機制&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>💡 延伸小範例&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">Validator&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@staticmethod&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">is_valid_email&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">email&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="s2">&amp;#34;@&amp;#34;&lt;/span> &lt;span class="ow">in&lt;/span> &lt;span class="n">email&lt;/span> &lt;span class="ow">and&lt;/span> &lt;span class="s2">&amp;#34;.&amp;#34;&lt;/span> &lt;span class="ow">in&lt;/span> &lt;span class="n">email&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">Validator&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">is_valid_email&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;test@example.com&amp;#34;&lt;/span>&lt;span class="p">))&lt;/span> &lt;span class="c1"># True&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;hr>
+&lt;p>太棒了!!恭喜你已經學會了一種裝飾器的用法。&lt;/p></description></item></channel></rss>

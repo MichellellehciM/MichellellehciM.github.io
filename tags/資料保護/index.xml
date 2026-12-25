@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>資料保護 on Tomatos's Cat</title><link>https://michellellehcim.github.io/tags/%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/</link><description>Recent content in 資料保護 on Tomatos's Cat</description><generator>Hugo -- gohugo.io</generator><language>zh-tw</language><lastBuildDate>Sun, 25 May 2025 14:00:00 +0000</lastBuildDate><atom:link href="https://michellellehcim.github.io/tags/%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/index.xml" rel="self" type="application/rss+xml"/><item><title>Python OOP入門指南 (三) ：封裝</title><link>https://michellellehcim.github.io/p/python-encapsulation-guide/</link><pubDate>Sun, 25 May 2025 14:00:00 +0000</pubDate><guid>https://michellellehcim.github.io/p/python-encapsulation-guide/</guid><description>&lt;img src="https://michellellehcim.github.io/p/python-encapsulation-guide/python_encapsulation.png" alt="Featured image of post Python OOP入門指南 (三) ：封裝" />&lt;hr>
+&lt;h2 id="什麼是封裝encapsulation">什麼是封裝（Encapsulation）？
+&lt;/h2>&lt;p>&lt;strong>封裝&lt;/strong>的目的是將資料（属性）與操作資料的方法（函式）包在一起，隱藏內部實作細節、只露出必要介面供外部使用者座使用。是一種防止外不去呼叫存取內部實作細節的手段。&lt;/p>
+&lt;p>就像你有一個銀行帳戶，不能讓別人直接改寫餘額，而是必須經由“安全的操作方法”來進行。&lt;/p>
+&lt;h2 id="封裝的重要性">封裝的重要性
+&lt;/h2>&lt;ol>
+&lt;li>
+&lt;p>&lt;strong>提高安全性：&lt;/strong> &lt;br>
+將屬性設為私有（private），讓外部不能直接改動，只能透過特定方法（Getter / Setter）來間接操作，防止不當存取與資料錯誤。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>方便維護與修改：&lt;/strong>&lt;br>
+封裝後就算內部實作有更改，只要對外的介面（方法）不變，使用者的程式碼就不用跟著改，這樣可大大提高程式的穩定性與相容性。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>降低耦合（Coupling）：&lt;/strong>&lt;br>
+外部不需要知道內部實作細節，只需使用提供的接口，模組間彼此獨立，能降低錯誤傳染風險。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>增加內聚（Cohesion）：&lt;/strong>&lt;br>
+同一個類別裡的屬性和方法都是相關的，將功能集中在一起，就不會雜亂無章。這樣讓類別更清楚、更有組織性。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>更容易除錯和測試：&lt;/strong>&lt;br>
+將狀態變數藏起來，錯誤發生時可追蹤到特定的操作流程，更容易發現錯誤問題點。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>支持抽象化思考：&lt;/strong>&lt;br>
+封裝配合繼承與多型，使得開發者可以只專注於 這個類別能「做什麼」而不是「怎麼做」。&lt;/p>
+&lt;/li>
+&lt;/ol>
+&lt;h2 id="如何在-python-中實現封裝">如何在 Python 中實現封裝？
+&lt;/h2>&lt;p>Python 沒有像 Java 那樣明確的 private / protected 關鍵字，但透過「&lt;strong>命名規則&lt;/strong>」與「&lt;strong>裝飾器&lt;/strong>」也能達到相同效果。&lt;/p>
+&lt;p>在了解真正實現封裝前，我們先來看一下 Python 中有哪些屬性存取層級。&lt;/p>
+&lt;h2 id="公開到私有層級介紹">公開到私有層級介紹
+&lt;/h2>&lt;h3 id="1-公開屬性-public">1. 公開屬性 (public)
+&lt;/h3>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;span class="lnt">7
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">Person&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="fm">__init__&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">name&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="s2">&amp;#34;小明&amp;#34;&lt;/span> &lt;span class="c1"># 公開屬性&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">p&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">Person&lt;/span>&lt;span class="p">()&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">p&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">name&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 可讀&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">p&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">name&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="s2">&amp;#34;小美&amp;#34;&lt;/span> &lt;span class="c1"># 可改&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;blockquote>
+&lt;p>一般的寫法無法實現封裝，因為任何人都可以自由讀寫修改。&lt;/p>
+&lt;/blockquote>
+&lt;h3 id="2-受到保護的-protected--_變數名稱--前面加單底線">2. 受到保護的 protected ( &lt;code>_變數名稱 &lt;/code> 前面加單底線)
+&lt;/h3>&lt;p>(雖然之前已經寫過文章詳細說明底線(underscore)用法了，但還是幫大家再複習一下)&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;span class="lnt">3
+&lt;/span>&lt;span class="lnt">4
+&lt;/span>&lt;span class="lnt">5
+&lt;/span>&lt;span class="lnt">6
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">Employee&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="fm">__init__&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">_salary&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="mi">30000&lt;/span> &lt;span class="c1"># Protected 屬性&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">e&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">Employee&lt;/span>&lt;span class="p">()&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">e&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">_salary&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># ⚠️ 可以讀，但通常會建議讓內部使用&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;blockquote>
+&lt;p>&lt;strong>單底線是 Python 的約定俗成，意思是&amp;quot;建議不要外部直接使用&amp;quot;，但不是強制。&lt;/strong> &lt;br>（只是約定，不是真正保護）&lt;/p>
+&lt;/blockquote>
+&lt;h3 id="3-私有屬性-private--__變數名稱--前面加雙底線">3. 私有屬性 Private (&lt;code>__變數名稱 &lt;/code> 前面加雙底線)
+&lt;/h3>&lt;p>外部無法直接存取，會經過名稱改寫（name mangling）。&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt"> 1
+&lt;/span>&lt;span class="lnt"> 2
+&lt;/span>&lt;span class="lnt"> 3
+&lt;/span>&lt;span class="lnt"> 4
+&lt;/span>&lt;span class="lnt"> 5
+&lt;/span>&lt;span class="lnt"> 6
+&lt;/span>&lt;span class="lnt"> 7
+&lt;/span>&lt;span class="lnt"> 8
+&lt;/span>&lt;span class="lnt"> 9
+&lt;/span>&lt;span class="lnt">10
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">BankAccount&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="fm">__init__&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="mi">1000&lt;/span> &lt;span class="c1"># 私有屬性&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">acc&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">BankAccount&lt;/span>&lt;span class="p">()&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">acc&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># ❌ AttributeError&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># 因為實際上變成了 _BankAccount__balance：&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">acc&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">_BankAccount__balance&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 可存取（但沒事不要這樣做）&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;blockquote>
+&lt;p>雙底線代表私有屬性，&lt;code>__變數名&lt;/code> 會被轉換成 &lt;code>_類別名__變數名&lt;/code>，理論上使用&lt;code>_類別名__變數名&lt;/code>可以被存取，但原則上不要直接存取。&lt;/p>
+&lt;/blockquote>
+&lt;hr>
+&lt;h2 id="封裝用-getter-和-setter-方法">封裝用 Getter 和 Setter 方法
+&lt;/h2>&lt;p>如果你想實現真正的封裝，且無法讓外部直接改動屬性，我們可以使用 &lt;strong>Getter 和 Setter 方法&lt;/strong>來達成。&lt;/p>
+&lt;h3 id="-getter-是什麼">🔹 Getter 是什麼？
+&lt;/h3>&lt;p>「&lt;strong>讀取私有屬性&lt;/strong>」的方法，搭配 &lt;code>@property&lt;/code> 裝飾器。&lt;br>
+目的是&amp;quot;想讓使用者像操作變數一樣簡單，但又希望在背後加上邏輯限制或驗證條件&amp;quot;。&lt;/p>
+&lt;h3 id="-setter-是什麼">🔹 Setter 是什麼？
+&lt;/h3>&lt;p>「&lt;strong>設定私有屬性&lt;/strong>」的方法，搭配 &lt;code>@變數.setter&lt;/code>裝飾器。&lt;br>
+可以加入條件判斷，例如不接受負值，或自動做格式檢查。&lt;/p>
+&lt;h2 id="封裝範例-提款卡操作帳戶簡單版">封裝範例-提款卡操作帳戶（簡單版）
+&lt;/h2>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt"> 1
+&lt;/span>&lt;span class="lnt"> 2
+&lt;/span>&lt;span class="lnt"> 3
+&lt;/span>&lt;span class="lnt"> 4
+&lt;/span>&lt;span class="lnt"> 5
+&lt;/span>&lt;span class="lnt"> 6
+&lt;/span>&lt;span class="lnt"> 7
+&lt;/span>&lt;span class="lnt"> 8
+&lt;/span>&lt;span class="lnt"> 9
+&lt;/span>&lt;span class="lnt">10
+&lt;/span>&lt;span class="lnt">11
+&lt;/span>&lt;span class="lnt">12
+&lt;/span>&lt;span class="lnt">13
+&lt;/span>&lt;span class="lnt">14
+&lt;/span>&lt;span class="lnt">15
+&lt;/span>&lt;span class="lnt">16
+&lt;/span>&lt;span class="lnt">17
+&lt;/span>&lt;span class="lnt">18
+&lt;/span>&lt;span class="lnt">19
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">BankAccount&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="fm">__init__&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="mi">1000&lt;/span> &lt;span class="c1"># 私有屬性&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@property&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">balance&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">):&lt;/span> &lt;span class="c1"># Getter：讀取餘額&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@balance.setter&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">balance&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">value&lt;/span>&lt;span class="p">):&lt;/span> &lt;span class="c1"># Setter：設定餘額（+ if條件）&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">if&lt;/span> &lt;span class="n">value&lt;/span> &lt;span class="o">&amp;gt;=&lt;/span> &lt;span class="mi">0&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">value&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">else&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;餘額不能是負數！&amp;#34;&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">acc&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">BankAccount&lt;/span>&lt;span class="p">()&lt;/span> &lt;span class="c1"># 設定 __balance = 1000（初始化）&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">acc&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 1000&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">acc&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="mi">2000&lt;/span> &lt;span class="c1"># 觸發 @balance.setter()，修改成 2000&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">acc&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="o">-&lt;/span>&lt;span class="mi">999&lt;/span> &lt;span class="c1"># ❌ 錯誤訊息:餘額不能是負數！&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>你可以這樣理解：&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;span class="lnt">2
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="n">value&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">acc&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span> &lt;span class="c1"># 看起來像取值，其實是呼叫 getter&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">acc&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="mi">1000&lt;/span> &lt;span class="c1"># 看起來像賦值，其實是呼叫 settersetter(1000)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;br>
+&lt;h2 id="封裝範例延伸--加入帳戶擁有者進階版">封裝範例延伸- 加入帳戶擁有者（進階版）
+&lt;/h2>&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt"> 1
+&lt;/span>&lt;span class="lnt"> 2
+&lt;/span>&lt;span class="lnt"> 3
+&lt;/span>&lt;span class="lnt"> 4
+&lt;/span>&lt;span class="lnt"> 5
+&lt;/span>&lt;span class="lnt"> 6
+&lt;/span>&lt;span class="lnt"> 7
+&lt;/span>&lt;span class="lnt"> 8
+&lt;/span>&lt;span class="lnt"> 9
+&lt;/span>&lt;span class="lnt">10
+&lt;/span>&lt;span class="lnt">11
+&lt;/span>&lt;span class="lnt">12
+&lt;/span>&lt;span class="lnt">13
+&lt;/span>&lt;span class="lnt">14
+&lt;/span>&lt;span class="lnt">15
+&lt;/span>&lt;span class="lnt">16
+&lt;/span>&lt;span class="lnt">17
+&lt;/span>&lt;span class="lnt">18
+&lt;/span>&lt;span class="lnt">19
+&lt;/span>&lt;span class="lnt">20
+&lt;/span>&lt;span class="lnt">21
+&lt;/span>&lt;span class="lnt">22
+&lt;/span>&lt;span class="lnt">23
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-python" data-lang="python">&lt;span class="line">&lt;span class="cl">&lt;span class="k">class&lt;/span> &lt;span class="nc">BankAccount&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="fm">__init__&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">owner&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">balance&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">owner&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">owner&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">balance&lt;/span> &lt;span class="c1"># 私有屬性&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@property&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">balance&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nd">@balance.setter&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">def&lt;/span> &lt;span class="nf">balance&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="bp">self&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">value&lt;/span>&lt;span class="p">):&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">if&lt;/span> &lt;span class="n">value&lt;/span> &lt;span class="o">&amp;gt;=&lt;/span> &lt;span class="mi">0&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="bp">self&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">__balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">value&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">else&lt;/span>&lt;span class="p">:&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;餘額不能是負數！&amp;#34;&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">account&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="n">BankAccount&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s2">&amp;#34;小美&amp;#34;&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="mi">500&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 建立帳戶並設定初始餘額&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">account&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 500&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">account&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="mi">800&lt;/span> &lt;span class="c1"># 觸發 @balance.setter() 設定新餘額 800&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nb">print&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">account&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="c1"># 800&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="n">account&lt;/span>&lt;span class="o">.&lt;/span>&lt;span class="n">balance&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="o">-&lt;/span>&lt;span class="mi">100&lt;/span> &lt;span class="c1"># ❌ 嘗試設負數，顯示錯誤&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;h2 id="總結">總結
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>寫法&lt;/th>
+&lt;th>可見性&lt;/th>
+&lt;th>推薦用途&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>self.name&lt;/code>&lt;/td>
+&lt;td>public&lt;/td>
+&lt;td>完全公開，可隨意存取與修改&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>self._salary&lt;/code>&lt;/td>
+&lt;td>protected&lt;/td>
+&lt;td>半封裝，用於內部提示&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>self.__balance&lt;/code>&lt;/td>
+&lt;td>private&lt;/td>
+&lt;td>真正封裝，只能透過方法或屬性存取&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>@property&lt;/code>&lt;/td>
+&lt;td>間接讀取&lt;/td>
+&lt;td>控控制讀取方式，可加入驗證邏輯&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>@setter&lt;/code>&lt;/td>
+&lt;td>間接寫入&lt;/td>
+&lt;td>控制修改方式，可設定限制或保護資料&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;hr>
+&lt;h2 id="常見問題-qa">❓常見問題 Q&amp;amp;A
+&lt;/h2>&lt;h3 id="q1-雙底線-__-是絕對私有嗎">Q1: 雙底線 &lt;code>__&lt;/code> 是絕對私有嗎？
+&lt;/h3>&lt;p>&lt;strong>A:&lt;/strong> 並不是。它其實會被 Python 自動轉換成 _類別名__變數名，可以存取但通常不會這樣做，應視為私有。&lt;/p>
+&lt;h3 id="q2-什麼時候適合用封裝">Q2: 什麼時候適合用封裝？
+&lt;/h3>&lt;p>&lt;strong>A:&lt;/strong> 當資料是關鍵、敏感或容易錯誤時，封裝能幫助你減少錯誤、提高程式可維護性，是寫好程式、好維護程式的基礎。&lt;/p>
+&lt;h3 id="q3-property-和-setter-是語法糖嗎">Q3: @property 和 @setter 是語法糖嗎？
+&lt;/h3>&lt;p>&lt;strong>A:&lt;/strong> 是的，它們是語法糖。表面看起來像在存取或賦值變數，但實際上是在執行函式（方法）。這樣能讓程式碼更直覺、可讀性更高，同時仍保留封裝與邏輯驗證的能力。&lt;/p>
+&lt;br>
+&lt;h2 id="-腦力激盪">🤔 腦力激盪
+&lt;/h2>&lt;p>假設你有一個 Student 類別，裡面有成績 score 屬性，你會不會想用封裝來保護它？為什麼？歡迎留言告訴我你的想法！&lt;/p>
+&lt;hr>
+&lt;p>(參考答案)&lt;/p>
+&lt;p>會。
+會選擇用封裝保護 score 屬性，因為成績是比較敏感的資料，如果沒有控制，可能會被亂設成負數或超過滿分，影響資料正確性。
+透過 @property 和 @setter，我可以限制成績範圍只能在 0 到 100 之間，也方便之後要做成績加權或轉換等邏輯。&lt;/p></description></item></channel></rss>

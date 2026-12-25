@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>後端開發 on Tomatos's Cat</title><link>https://michellellehcim.github.io/tags/%E5%BE%8C%E7%AB%AF%E9%96%8B%E7%99%BC/</link><description>Recent content in 後端開發 on Tomatos's Cat</description><generator>Hugo -- gohugo.io</generator><language>zh-tw</language><lastBuildDate>Fri, 18 Oct 2024 10:00:00 +0000</lastBuildDate><atom:link href="https://michellellehcim.github.io/tags/%E5%BE%8C%E7%AB%AF%E9%96%8B%E7%99%BC/index.xml" rel="self" type="application/rss+xml"/><item><title>網站是怎麼運作的？</title><link>https://michellellehcim.github.io/p/web-work/</link><pubDate>Fri, 18 Oct 2024 10:00:00 +0000</pubDate><guid>https://michellellehcim.github.io/p/web-work/</guid><description>&lt;img src="https://michellellehcim.github.io/p/web-work/web_work.png" alt="Featured image of post 網站是怎麼運作的？" />&lt;h1 id="-網站是怎麼運作的">🌐 網站是怎麼運作的？
+&lt;/h1>&lt;p>你有沒有好奇過，當我們打開一個網站的時候，背後到底發生了什麼？今天，我們來聊聊網站的運作方式，以及如何建立一個購物網站的前端和後端架構。&lt;/p>
+&lt;hr>
+&lt;h2 id="-前端和後端誰負責什麼">🖥️ 前端和後端：誰負責什麼？
+&lt;/h2>&lt;p>一個網站通常分為兩個主要部分：&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>🎨 前端（Front-end）&lt;/strong>：使用者看到的部分，包括畫面、按鈕、文字和圖片。它負責和使用者互動，內容會在瀏覽器中運行。&lt;/li>
+&lt;li>&lt;strong>🔧 後端（Back-end）&lt;/strong>：藏在幕後的部分，運行在伺服器上，負責處理資料、驗證規則，並確保前端取得正確資訊。&lt;/li>
+&lt;/ol>
+&lt;hr>
+&lt;h2 id="-使用者訪問網站時發生了什麼">🌍 使用者訪問網站時發生了什麼？
+&lt;/h2>&lt;p>假設使用者 Jenny 想逛我們的購物網站，她在瀏覽器輸入 &lt;code>goodbuy.com&lt;/code>，然後按下 Enter。這時：&lt;/p>
+&lt;ul>
+&lt;li>
+&lt;p>瀏覽器會發送一個請求，類似說：「嗨~~我想看看首頁！」&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>伺服器收到後會處理這個請求，然後回傳結果給瀏覽器。這一來一回的過程是透過 &lt;strong>HTTP（🔗 Hypertext Transfer Protocol）&lt;/strong> 完成的，這是一種讓瀏覽器和伺服器溝通的語言。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>(註) &lt;code>goodbuy.com&lt;/code>是&lt;strong>URL（🌐 Uniform Resource Locator）&lt;/strong> 等於是網站的地址，幫助 Jenny 的瀏覽器找到伺服器。&lt;/p>
+&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h2 id="-後端如何提供內容">⚙️ 後端如何提供內容？
+&lt;/h2>&lt;p>當伺服器收到請求後，有兩種方式回應：&lt;/p>
+&lt;ol>
+&lt;li>
+&lt;p>&lt;strong>📄 生成完整的網頁並回傳&lt;/strong>：&lt;/p>
+&lt;ul>
+&lt;li>伺服器會使用 &lt;strong>HTML（超文本標記語言）&lt;/strong> 建立完整的網頁，然後傳送給使用者。&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>📊 只提供所需數據，讓前端生成頁面&lt;/strong>：&lt;/p>
+&lt;ul>
+&lt;li>伺服器只傳回資料（例如產品清單），由前端工具（如 React）生成畫面。&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;/ol>
+&lt;hr>
+&lt;h2 id="-選擇第二種方式的好處">🤔 選擇第二種方式的好處:
+&lt;/h2>&lt;ol>
+&lt;li>&lt;strong>減輕伺服器壓力&lt;/strong>：伺服器只專注處理數據，能夠服務更多使用者。&lt;/li>
+&lt;li>&lt;strong>擴展性更好&lt;/strong>：隨著用戶數量增加，伺服器的負擔也更容易管理。&lt;/li>
+&lt;/ol>
+&lt;p>這也是為什麼現在越來越多網站使用 &lt;strong>React&lt;/strong>、&lt;strong>Angular&lt;/strong> 和 &lt;strong>Vue&lt;/strong> 來處理前端。&lt;/p>
+&lt;hr>
+&lt;h2 id="-後端的角色資料的管家">🛠️ 後端的角色：資料的管家
+&lt;/h2>&lt;p>如果把頁面生成交給前端，那後端的主要任務就是管理數據，並提供 &lt;strong>API（應用程式介面，Application Programming Interface）&lt;/strong>。&lt;/p>
+&lt;h3 id="-api-是什麼">🎛️ API 是什麼？
+&lt;/h3>&lt;p>API 就像遙控器上的按鈕：&lt;/p>
+&lt;ul>
+&lt;li>每個按鈕都有特定功能，比如開關電視或調整音量。&lt;/li>
+&lt;li>同樣，API 是伺服器提供的「按鈕」，讓前端用來取得產品資料或提交訂單。&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h2 id="-用-django-建立-api">🐍 用 Django 建立 API
+&lt;/h2>&lt;p>在後端世界裡，&lt;strong>Django&lt;/strong> 是一個非常受歡迎的框架，能快速幫助我們建立 API：&lt;/p>
+&lt;ul>
+&lt;li>Django 讓處理數據和提供接口變得更簡單高效。&lt;/li>
+&lt;li>前端應用（例如使用 React 或 Angular 開發的網站）可以透過 API 與後端互動，完成查詢產品或提交訂單的功能。&lt;/li>
+&lt;/ul>
+&lt;hr>
+&lt;h2 id="-結論">🏁 結論
+&lt;/h2>&lt;p>現代網站開發強調分工合作：&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>🎨 前端&lt;/strong> 負責生成畫面，提升使用者體驗。&lt;/li>
+&lt;li>&lt;strong>🔧 後端&lt;/strong> 專注處理數據和業務邏輯，提供高效的 API。&lt;/li>
+&lt;/ul>
+&lt;p>如果你想建立一個高效的網站，像 Django 這樣的後端框架絕對是值得考慮的好選擇！希望這次的分享讓你對網站的運作有更清楚的了解！ 🚀&lt;/p></description></item><item><title>為什麼Youtube、instagrm等知名企業愛用 Django？</title><link>https://michellellehcim.github.io/p/django-intro/</link><pubDate>Wed, 16 Oct 2024 20:00:00 +0000</pubDate><guid>https://michellellehcim.github.io/p/django-intro/</guid><description>&lt;img src="https://michellellehcim.github.io/p/django-intro/django_intro.png" alt="Featured image of post 為什麼Youtube、instagrm等知名企業愛用 Django？" />&lt;p>Django 是目前最受歡迎的 Web 框架之一，許多企業，包括 &lt;strong>Instagram、Spotify、Dropbox、Pinterest&lt;/strong> 等，都選擇 Django 作為開發後端的主要技術。為什麼 Django 受到企業青睞？本文將從 &lt;strong>開發效率、安全性、可擴展性、社群支持&lt;/strong> 等方面分析 Django 的優勢。&lt;/p>
+&lt;h2 id="1-開發效率高">1. 開發效率高
+&lt;/h2>&lt;p>Django 遵循 &lt;strong>&amp;ldquo;Batteries Included&amp;rdquo;（電池全配）&lt;/strong> 原則，內建許多強大的功能，減少開發者從零開始設計系統的時間。&lt;/p>
+&lt;h3 id="-內建功能">✅ 內建功能
+&lt;/h3>&lt;ul>
+&lt;li>&lt;strong>ORM（Object-Relational Mapping）&lt;/strong>：讓開發者用 Python 直接操作資料庫，避免手寫 SQL。&lt;/li>
+&lt;li>&lt;strong>身份驗證（Auth System）&lt;/strong>：內建用戶管理系統，處理登入、註冊、權限控管。&lt;/li>
+&lt;li>&lt;strong>Admin Panel（管理後台）&lt;/strong>：自動生成管理介面，方便管理數據。&lt;/li>
+&lt;li>&lt;strong>表單處理（Forms）&lt;/strong>：內建表單驗證與數據處理，提高開發效率。&lt;/li>
+&lt;/ul>
+&lt;h3 id="-快速開發-mvp">✅ 快速開發 MVP
+&lt;/h3>&lt;p>Django 幫助企業快速建立 &lt;strong>最小可行產品（MVP）&lt;/strong>，適合新創公司測試市場需求，降低開發成本。&lt;/p>
+&lt;hr>
+&lt;h2 id="2-高安全性">2. 高安全性
+&lt;/h2>&lt;p>Django 內建多種安全機制，幫助企業降低安全風險，避免常見的 Web 攻擊。&lt;/p>
+&lt;h3 id="-內建安全防護">🔒 內建安全防護
+&lt;/h3>&lt;ul>
+&lt;li>&lt;strong>SQL Injection 防護&lt;/strong>：ORM 自動處理 SQL 查詢，避免 SQL 注入攻擊。&lt;/li>
+&lt;li>&lt;strong>CSRF（跨站請求偽造）防護&lt;/strong>：防止未經授權的請求。&lt;/li>
+&lt;li>&lt;strong>XSS（跨站腳本攻擊）防護&lt;/strong>：自動轉義 HTML，防止惡意腳本執行。&lt;/li>
+&lt;li>&lt;strong>密碼加密存儲&lt;/strong>：使用 PBKDF2、Argon2、BCrypt 等強大加密算法。&lt;/li>
+&lt;/ul>
+&lt;p>對於處理&lt;strong>敏感數據&lt;/strong>的企業（如金融、醫療、電子商務），Django 是一個值得信賴的選擇。&lt;/p>
+&lt;hr>
+&lt;h2 id="3-可擴展性強">3. 可擴展性強
+&lt;/h2>&lt;p>Django 適用於 &lt;strong>從小型應用到大型系統&lt;/strong>，隨著業務成長，可以輕鬆擴展。&lt;/p>
+&lt;h3 id="-企業級擴展能力">📈 企業級擴展能力
+&lt;/h3>&lt;ul>
+&lt;li>&lt;strong>支援快取（Caching）&lt;/strong>：Redis、Memcached 讓 Django 快速處理大量請求。&lt;/li>
+&lt;li>&lt;strong>可水平擴展&lt;/strong>：支援負載均衡，可擴展到多台伺服器。&lt;/li>
+&lt;li>&lt;strong>支援 Microservices&lt;/strong>：透過 Django REST Framework（DRF），可輕鬆開發 API 服務，適合微服務架構。&lt;/li>
+&lt;/ul>
+&lt;p>許多大型應用，如 &lt;strong>Instagram、Disqus、Mozilla&lt;/strong>，都用 Django 來處理大規模流量。&lt;/p>
+&lt;hr>
+&lt;h2 id="4-強大的社群與企業支持">4. 強大的社群與企業支持
+&lt;/h2>&lt;p>Django 由 &lt;strong>Django Software Foundation（DSF）&lt;/strong> 維護，擁有活躍的開源社群和大量第三方套件。&lt;/p>
+&lt;h3 id="-企業與開發者社群">🌍 企業與開發者社群
+&lt;/h3>&lt;ul>
+&lt;li>&lt;strong>開發者眾多&lt;/strong>：Python 是全球最受歡迎的語言之一，學習 Django 門檻低。&lt;/li>
+&lt;li>&lt;strong>第三方擴展豐富&lt;/strong>：如 Django REST Framework（DRF）、Celery（背景任務）、Channels（即時應用）。&lt;/li>
+&lt;li>&lt;strong>免費與開源&lt;/strong>：Django 採用 BSD 授權，企業可自由使用，無需支付授權費。&lt;/li>
+&lt;/ul>
+&lt;p>這些優勢讓 Django 成為企業開發的首選之一。&lt;/p>
+&lt;hr>
+&lt;h2 id="5-與-python-生態系統無縫整合">5. 與 Python 生態系統無縫整合
+&lt;/h2>&lt;p>Python 是 &lt;strong>AI、機器學習、數據分析&lt;/strong> 領域的熱門語言，而 Django 可以輕鬆與這些技術結合。&lt;/p>
+&lt;h3 id="-ai--數據應用">🤖 AI / 數據應用
+&lt;/h3>&lt;ul>
+&lt;li>&lt;strong>Django + Pandas / NumPy&lt;/strong>：適合數據分析應用。&lt;/li>
+&lt;li>&lt;strong>Django + TensorFlow / PyTorch&lt;/strong>：可開發 AI 應用。&lt;/li>
+&lt;li>&lt;strong>Django + Celery&lt;/strong>：用於處理大規模數據、排程任務。&lt;/li>
+&lt;/ul>
+&lt;p>對於 AI 驅動的企業，如 &lt;strong>Netflix、Spotify&lt;/strong>，Django 是理想的選擇。&lt;/p>
+&lt;hr>
+&lt;h2 id="-結論django-為何受企業歡迎">🔥 結論：Django 為何受企業歡迎？
+&lt;/h2>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>企業需求&lt;/th>
+&lt;th>Django 解決方案&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;strong>快速開發&lt;/strong>&lt;/td>
+&lt;td>內建 ORM、Auth、Admin Panel，提高開發效率&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>高安全性&lt;/strong>&lt;/td>
+&lt;td>內建 CSRF、XSS、SQL Injection 防護&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>可擴展性&lt;/strong>&lt;/td>
+&lt;td>支援快取、負載均衡、微服務架構&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>AI / 數據應用&lt;/strong>&lt;/td>
+&lt;td>與 Python 生態整合，適合數據驅動企業&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;strong>社群與企業支持&lt;/strong>&lt;/td>
+&lt;td>開源、免費、大量第三方套件支援&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>綜合來看，Django 具備 &lt;strong>高效、安全、可擴展&lt;/strong> 的特性，能夠滿足企業從小型應用到大型系統的需求，因此成為許多企業的首選 Web 框架！🚀&lt;/p>
+&lt;hr>
+&lt;p>📌 &lt;strong>你使用過 Django 嗎？歡迎留言分享你的開發經驗！&lt;/strong>&lt;/p></description></item><item><title>網站為什麼這麼快？原來是因為 Node.js！</title><link>https://michellellehcim.github.io/p/node-js-intro/</link><pubDate>Tue, 15 Oct 2024 20:00:00 +0000</pubDate><guid>https://michellellehcim.github.io/p/node-js-intro/</guid><description>&lt;img src="https://michellellehcim.github.io/p/node-js-intro/node_js.png" alt="Featured image of post 網站為什麼這麼快？原來是因為 Node.js！" />&lt;h1 id="什麼是-nodejs">什麼是 Node.js？
+&lt;/h1>&lt;p>簡單來說，&lt;strong>Node.js&lt;/strong> 是一個讓你在電腦上執行 JavaScript 程式的工具。這跟你在網頁瀏覽器上看到的 JavaScript 不太一樣，因為它可以直接運行在電腦上，而不需要透過瀏覽器。&lt;/p>
+&lt;p>但它的用途遠不止於此~ 它讓 JavaScript 不再只限於瀏覽器內運行，而能用來開發功能強大的應用程式，例如伺服器、API 服務、工具應用等。&lt;/p>
+&lt;h1 id="nodejs-的優點">Node.js 的優點
+&lt;/h1>&lt;ol>
+&lt;li>&lt;strong>非同步與事件驅動架構 (Asynchronous and Event-Driven)&lt;/strong>：讓伺服器可以同時處理多個請求。&lt;/li>
+&lt;li>&lt;strong>JavaScript 友好 (JavaScript-Friendly)&lt;/strong>：如果你有點 JavaScript 基礎，在學習 Node.js 上會更上手!&lt;/li>
+&lt;li>&lt;strong>豐富的模組庫 (Rich Module Library, npm)&lt;/strong>：可以使用數十萬個免費模組，現成的工具能幫你快速完成專案。&lt;/li>
+&lt;/ol>
+&lt;hr>
+&lt;h1 id="可以用-nodejs-做什麼">可以用 Node.js 做什麼？
+&lt;/h1>&lt;ol>
+&lt;li>
+&lt;p>&lt;strong>建立後端伺服器 (Build Backend Servers)&lt;/strong>&lt;br>
+透過 Node.js，你可以快速建立一個處理用戶請求的伺服器，像是處理資料上傳、提供網頁內容，甚至管理使用者帳號。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>即時應用 (Real-Time Applications)&lt;/strong>&lt;br>
+開發聊天系統、即時遊戲或即時通知等需要快速資料更新的應用程式。例如，你可以用 Node.js 開發一個多人聊天室。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>搭建 API (Build APIs)&lt;/strong>&lt;br>
+Node.js 常被用來構建 REST API 或 GraphQL API，這樣你的前端應用程式或其他服務可以和後端資料庫溝通。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>處理資料 (Handle Data)&lt;/strong>&lt;br>
+使用 Node.js，可以讀寫檔案、操作資料庫，甚至處理大量的資料流，像是處理影片或音訊檔案。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>自動化工具 (Automation Tools)&lt;/strong>&lt;br>
+你可以用 Node.js 寫腳本，幫助你完成一些繁瑣的工作，比如檔案壓縮、圖片批次處理或自動測試程式碼。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>構建桌面應用 (Build Desktop Applications)&lt;/strong>&lt;br>
+結合框架如 Electron，你可以用 Node.js 開發跨平台的桌面應用程式，例如 Visual Studio Code 就是用 Node.js 製作的。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>打造高效能網站 (Create High-Performance Websites)&lt;/strong>&lt;br>
+Node.js 能讓你建造能快速處理大量請求的網站，特別適合處理高流量的應用，例如購物網站或媒體平台。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>物聯網開發 (IoT Development)&lt;/strong>&lt;br>
+結合硬體裝置，Node.js 可用於開發 IoT 應用程式，像是連接智能設備並處理資料。&lt;/p>
+&lt;/li>
+&lt;/ol>
+&lt;hr>
+&lt;h2 id="怎麼用-nodejs">怎麼用 Node.js？
+&lt;/h2>&lt;p>官網上的示範很簡單，以下是大致步驟：&lt;/p>
+&lt;ol>
+&lt;li>
+&lt;p>&lt;strong>下載 Node.js（選擇 LTS）&lt;/strong>&lt;br>
+到 &lt;a class="link" href="https://nodejs.org" target="_blank" rel="noopener"
+>Node.js 官網&lt;/a> 下載並安裝 &lt;strong>LTS 版本&lt;/strong>。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>檢查安裝是否成功&lt;/strong>&lt;br>
+打開終端機（Terminal 或命令提示字元），輸入以下指令：&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">&lt;span class="line">&lt;span class="cl">node -v
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>如果顯示版本號（例如 v20.18.0），表示安裝成功！&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;strong>執行一段 JavaScript 程式&lt;/strong>&lt;/p>
+&lt;p>輸入:&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">&lt;span class="line">&lt;span class="cl">node
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>按下Enter, 然後繼續輸入以下程式碼:&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">&lt;span class="line">&lt;span class="cl">console.log(&amp;#39;Hello, Node.js!&amp;#39;);
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>按下Enter會看到程式輸出結果。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>還可以按照官網步驟&lt;strong>建立一個簡單的伺服器&lt;/strong>&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt"> 1
+&lt;/span>&lt;span class="lnt"> 2
+&lt;/span>&lt;span class="lnt"> 3
+&lt;/span>&lt;span class="lnt"> 4
+&lt;/span>&lt;span class="lnt"> 5
+&lt;/span>&lt;span class="lnt"> 6
+&lt;/span>&lt;span class="lnt"> 7
+&lt;/span>&lt;span class="lnt"> 8
+&lt;/span>&lt;span class="lnt"> 9
+&lt;/span>&lt;span class="lnt">10
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-js" data-lang="js">&lt;span class="line">&lt;span class="cl">&lt;span class="kr">import&lt;/span> &lt;span class="p">{&lt;/span> &lt;span class="nx">createServer&lt;/span> &lt;span class="p">}&lt;/span> &lt;span class="nx">from&lt;/span> &lt;span class="s1">&amp;#39;node:http&amp;#39;&lt;/span>&lt;span class="p">;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">//建立伺服器
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span>&lt;span class="kr">const&lt;/span> &lt;span class="nx">server&lt;/span> &lt;span class="o">=&lt;/span> &lt;span class="nx">createServer&lt;/span>&lt;span class="p">((&lt;/span>&lt;span class="nx">req&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="nx">res&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="p">=&amp;gt;&lt;/span> &lt;span class="p">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nx">res&lt;/span>&lt;span class="p">.&lt;/span>&lt;span class="nx">writeHead&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="mi">200&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="p">{&lt;/span> &lt;span class="s1">&amp;#39;Content-Type&amp;#39;&lt;/span>&lt;span class="o">:&lt;/span> &lt;span class="s1">&amp;#39;text/plain&amp;#39;&lt;/span> &lt;span class="p">});&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nx">res&lt;/span>&lt;span class="p">.&lt;/span>&lt;span class="nx">end&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s1">&amp;#39;Welcome to Node.js Server!\n&amp;#39;&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="p">});&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">// 伺服器在http://127.0.0.1:3000監聽
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span>&lt;span class="nx">server&lt;/span>&lt;span class="p">.&lt;/span>&lt;span class="nx">listen&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="mi">3000&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="s1">&amp;#39;127.0.0.1&amp;#39;&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="p">()&lt;/span> &lt;span class="p">=&amp;gt;&lt;/span> &lt;span class="p">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="nx">console&lt;/span>&lt;span class="p">.&lt;/span>&lt;span class="nx">log&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s1">&amp;#39;伺服器運行中：http://127.0.0.1:3000/&amp;#39;&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="p">});&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>將以上程式碼存為server.mjs （檔名的副檔名 .mjs 是 Node.js 的 ES Module 格式），然後在終端機執行&lt;/p>
+&lt;div class="highlight">&lt;div class="chroma">
+&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
+&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
+&lt;td class="lntd">
+&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">&lt;span class="line">&lt;span class="cl">node server.mjs
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
+&lt;/div>
+&lt;/div>&lt;p>執行後，終端機會出現以下訊息，表示伺服器已經成功啟動:&lt;/p>
+&lt;p>伺服器運行中：http://127.0.0.1:3000/&lt;/p>
+&lt;p>打開就能看到訊息：Welcome to Node.js Server!&lt;/p>
+&lt;p>如果想停止伺服器，回到終端機，按下 Ctrl + C&lt;/p>
+&lt;p>這樣你就已經完成了一個簡單的HTTP伺服器了，當你在瀏覽器訪問http://127.0.0.1:3000時，伺服器會接到一個HTTP請求(request)。&lt;/p>
+&lt;p>它會回應(response)一段文字: Welcom to Node.js Server!&lt;/p>
+&lt;/li>
+&lt;/ol>
+&lt;hr>
+&lt;blockquote>
+&lt;p>&amp;lt;示範&amp;gt; 我用VS Code編輯器
+&lt;img src="https://michellellehcim.github.io/p/node-js-intro/server-mjs.png"
+width="2218"
+height="1468"
+srcset="https://michellellehcim.github.io/p/node-js-intro/server-mjs_hu1929042067120422377.png 480w, https://michellellehcim.github.io/p/node-js-intro/server-mjs_hu6277262893207419473.png 1024w"
+loading="lazy"
+alt="alt text"
+class="gallery-image"
+data-flex-grow="151"
+data-flex-basis="362px"
+>&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="總結">總結
+&lt;/h2>&lt;p>Node.js 是一個強大又靈活的工具，不僅適合建立伺服器，還能用來開發各種應用程式。無論你是新手還是有經驗的開發者，Node.js 都能幫助你快速開發功能，讓網站和應用程式的效能更上一層樓！&lt;/p></description></item></channel></rss>

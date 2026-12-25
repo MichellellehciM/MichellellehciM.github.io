@@ -1,0 +1,850 @@
+<!doctype html><html lang=zh-tw dir=ltr><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="誤關分頁、重新整理、登入逾時，表單內容全部消失？本篇用 React + TypeScript 實作「表單草稿」功能：自動暫存到 localStorage、重新打開時讓使用者決定要不要還原，並整理實務上最常踩的 5 個坑。"><title>用 localStorage 保留填到一半的表單，並讓使用者選擇是否還原</title>
+<link rel=canonical href=https://michellellehcim.github.io/p/react-form-draft-localstorage/><link rel=stylesheet href=/scss/style.min.79df45f83a7b5891a5ee0f3fe309d901b4b1e434aeb42be1142f2760f311d4bb.css><meta property='og:title' content="用 localStorage 保留填到一半的表單，並讓使用者選擇是否還原"><meta property='og:description' content="誤關分頁、重新整理、登入逾時，表單內容全部消失？本篇用 React + TypeScript 實作「表單草稿」功能：自動暫存到 localStorage、重新打開時讓使用者決定要不要還原，並整理實務上最常踩的 5 個坑。"><meta property='og:url' content='https://michellellehcim.github.io/p/react-form-draft-localstorage/'><meta property='og:site_name' content="Tomatos's Cat"><meta property='og:type' content='article'><meta property='article:section' content='Post'><meta property='article:tag' content='React'><meta property='article:tag' content='TypeScript'><meta property='article:tag' content='localStorage'><meta property='article:tag' content='表單'><meta property='article:published_time' content='2026-12-21T10:00:00+08:00'><meta property='article:modified_time' content='2026-12-21T10:00:00+08:00'><meta property='og:image' content='https://michellellehcim.github.io/p/react-form-draft-localstorage/localstorage-form-draft.png'><meta name=twitter:title content="用 localStorage 保留填到一半的表單，並讓使用者選擇是否還原"><meta name=twitter:description content="誤關分頁、重新整理、登入逾時，表單內容全部消失？本篇用 React + TypeScript 實作「表單草稿」功能：自動暫存到 localStorage、重新打開時讓使用者決定要不要還原，並整理實務上最常踩的 5 個坑。"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content='https://michellellehcim.github.io/p/react-form-draft-localstorage/localstorage-form-draft.png'><link rel="shortcut icon" href=/favicon.png></head><body class=article-page><script>(function(){const e="StackColorScheme";localStorage.getItem(e)||localStorage.setItem(e,"auto")})()</script><script>(function(){const t="StackColorScheme",e=localStorage.getItem(t),n=window.matchMedia("(prefers-color-scheme: dark)").matches===!0;e=="dark"||e==="auto"&&n?document.documentElement.dataset.scheme="dark":document.documentElement.dataset.scheme="light"})()</script><div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky"><button class="hamburger hamburger--spin" type=button id=toggle-menu aria-label="Toggle Menu">
+<span class=hamburger-box><span class=hamburger-inner></span></span></button><header><figure class=site-avatar><a href=/><img src=/img/avatar_hu12764943903786774946.jpg width=300 height=300 class=site-logo loading=lazy alt=Avatar>
+</a><span class=emoji>👩🏻‍💻</span></figure><div class=site-meta><h1 class=site-name><a href=/>Tomatos's Cat</a></h1><h2 class=site-description>🍅🐈💻</h2></div></header><ol class=menu-social><li><a href=https://github.com/MichellellehciM target=_blank title=GitHub rel=me><svg class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3.0 00-6.2.0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li><li><a href=https://twitter.com target=_blank title=Twitter rel=me><svg class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84.0 00.497-3.753C20.18 7.773 21.692 5.25 22 4.009z"/></svg></a></li></ol><ol class=menu id=main-menu><li><a href=/><svg class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><polyline points="5 12 3 12 12 3 21 12 19 12"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg>
+<span>Home</span></a></li><li><a href=/archives/><svg class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><rect x="3" y="4" width="18" height="4" rx="2"/><path d="M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+<span>Archives</span></a></li><li><a href=/search/><svg class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+<span>Search</span></a></li><li><a href=/links/><svg class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M10 14a3.5 3.5.0 005 0l4-4a3.5 3.5.0 00-5-5l-.5.5"/><path d="M14 10a3.5 3.5.0 00-5 0l-4 4a3.5 3.5.0 005 5l.5-.5"/></svg>
+<span>Links</span></a></li><li class=menu-bottom-section><ol class=menu><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<span>Dark Mode</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">Table of contents</h2><div class=widget--toc><nav id=TableOfContents><ol><li><a href=#為什麼需要做這件事>為什麼需要做這件事？</a><ol><li><a href=#為什麼不直接自動填回去>為什麼不直接自動填回去？</a></li></ol></li><li><a href=#方案比較為什麼選-localstorage>方案比較：為什麼選 localStorage？</a></li><li><a href=#逐步實作typescript--純-react>逐步實作（TypeScript + 純 React）</a><ol><li><a href=#step-1定義-key-命名規則與草稿資料結構>Step 1：定義 Key 命名規則與草稿資料結構</a></li><li><a href=#step-2封裝安全的-localstorage-讀寫工具>Step 2：封裝安全的 localStorage 讀寫工具</a><ol><li><a href=#關於檔案file--filelist>關於檔案（File / FileList）</a></li></ol></li><li><a href=#step-3撰寫共用的-react-hookuseformdraftts>Step 3：撰寫共用的 React Hook（<code>useFormDraft.ts</code>）</a></li><li><a href=#step-4整合到活動報名表元件>Step 4：整合到「活動報名表」元件</a></li></ol></li><li><a href=#實務上容易踩的-5-個坑>實務上容易踩的 5 個坑</a><ol><li><a href=#1-資料已被其他人更新版本衝突>1. 資料已被其他人更新（版本衝突）</a></li><li><a href=#2-容量上限約-5-mb>2. 容量上限（約 5 MB）</a></li><li><a href=#3-json-解析失敗>3. JSON 解析失敗</a></li><li><a href=#4-多分頁同時編輯同一筆資料>4. 多分頁同時編輯同一筆資料</a></li><li><a href=#5-共用電腦與敏感資料>5. 共用電腦與敏感資料</a></li></ol></li><li><a href=#什麼情況不適合用這個做法>什麼情況不適合用這個做法？</a></li><li><a href=#重點整理開發-checklist>重點整理（開發 Checklist）</a></li></ol></nav></div></section></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/p/react-form-draft-localstorage/><img src=/p/react-form-draft-localstorage/localstorage-form-draft_hu18009699674708916732.png srcset="/p/react-form-draft-localstorage/localstorage-form-draft_hu18009699674708916732.png 800w, /p/react-form-draft-localstorage/localstorage-form-draft_hu4087409088161199369.png 1600w" width=800 height=450 loading=lazy alt="Featured image of post 用 localStorage 保留填到一半的表單，並讓使用者選擇是否還原"></a></div><div class=article-details><header class=article-category><a href=/categories/%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC/>前端開發
+</a><a href=/categories/%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/>程式設計</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/p/react-form-draft-localstorage/>用 localStorage 保留填到一半的表單，並讓使用者選擇是否還原</a></h2><h3 class=article-subtitle>誤關分頁、重新整理、登入逾時，表單內容全部消失？本篇用 React + TypeScript 實作「表單草稿」功能：自動暫存到 localStorage、重新打開時讓使用者決定要不要還原，並整理實務上最常踩的 5 個坑。</h3></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published>Dec 21, 2026</time></div></footer></div></header><section class=article-content><blockquote><p><strong>適用對象</strong>：會寫 React，但還沒實作過表單草稿功能的工程師<br><strong>技術棧</strong>：React + TypeScript + 瀏覽器內建 Web Storage API<br><strong>情境範例</strong>：後台管理系統的「活動報名表」</p></blockquote><hr><h2 id=為什麼需要做這件事>為什麼需要做這件事？</h2><p>想像一下這個畫面：營運同事在後台打開「活動報名表」，聯絡人、Email、人數、飲食需求、備註……一欄一欄慢慢填。填到一半去回個訊息，回來不小心按到 <code>Ctrl + W</code>；或是填太久，系統登入逾時把人踢回登入頁。</p><p><strong>重新打開之後，表單一片空白。</strong></p><p>這種事發生一次，使用者就會開始不信任這個系統，之後填表單都會先在記事本打一份再貼上。我們可以用瀏覽器內建的 <code>localStorage</code>，在使用者打字的同時默默幫他存一份草稿。</p><h3 id=為什麼不直接自動填回去>為什麼不直接自動填回去？</h3><p>最直覺的做法是：一打開表單就把草稿自動塞回欄位。但這樣其實很危險：</p><ul><li><strong>使用者會搞混資料來源</strong>：畫面上看到的內容，到底是後端最新的資料，還是自己三天前沒送出的草稿？</li><li><strong>可能不小心蓋掉別人的修改</strong>：編輯模式下，如果同事在這段期間已經更新過這筆資料，自動填回的舊草稿會讓使用者在不知情的情況下把同事的修改蓋掉。</li><li><strong>使用者可能根本不想要了</strong>：也許他當初就是故意關掉，不打算送出。</li></ul><p>所以這篇採用的設計是：<strong>重新打開時顯示一條提示列，讓使用者自己決定要「還原」還是「捨棄」</strong>。</p><hr><h2 id=方案比較為什麼選-localstorage>方案比較：為什麼選 localStorage？</h2><div class=table-wrapper><table><thead><tr><th style=text-align:left>比較項目</th><th style=text-align:left><code>localStorage</code></th><th style=text-align:left><code>sessionStorage</code></th><th style=text-align:left>存回後端資料庫</th></tr></thead><tbody><tr><td style=text-align:left><strong>生命週期</strong></td><td style=text-align:left>永久（直到手動清除）</td><td style=text-align:left>關掉分頁就消失</td><td style=text-align:left>永久</td></tr><tr><td style=text-align:left><strong>容量上限</strong></td><td style=text-align:left>通常約 5 MB</td><td style=text-align:left>通常約 5 MB</td><td style=text-align:left>依資料庫規劃</td></tr><tr><td style=text-align:left><strong>跨分頁 / 跨瀏覽器</strong></td><td style=text-align:left>僅限同瀏覽器同源</td><td style=text-align:left>僅限當前分頁</td><td style=text-align:left>可跨裝置同步</td></tr><tr><td style=text-align:left><strong>開發與維護成本</strong></td><td style=text-align:left>低（純前端）</td><td style=text-align:left>低（純前端）</td><td style=text-align:left>高（需 API 與資料表）</td></tr><tr><td style=text-align:left><strong>適用情境</strong></td><td style=text-align:left>防手滑的暫存草稿</td><td style=text-align:left>單次流程暫存</td><td style=text-align:left>正式草稿 / 需含附件</td></tr></tbody></table></div><p><code>sessionStorage</code> 最大的問題是<strong>關掉分頁就消失</strong>，而「誤關分頁」正好是我們最想處理的情境，所以直接出局。</p><p>存回後端當然最完整，但要開 API、設計資料表、處理權限，成本高很多。</p><p><strong>小結</strong>：如果你的目標是「防手滑」，也就是同一個人、同一台電腦、同一個瀏覽器，不小心關掉之後能找回來，而且表單內容主要是文字、數字這類小資料，那 <code>localStorage</code> 是 CP 值最高的解法。不用改後端，一個前端工程師半天就能做完。</p><hr><h2 id=逐步實作typescript--純-react>逐步實作（TypeScript + 純 React）</h2><p>整個功能拆成四個檔案：</p><div class=table-wrapper><table><thead><tr><th style=text-align:left>檔案</th><th style=text-align:left>負責什麼</th></tr></thead><tbody><tr><td style=text-align:left><code>draftTypes.ts</code></td><td style=text-align:left>草稿的型別與 Key 命名規則</td></tr><tr><td style=text-align:left><code>formDraftStorage.ts</code></td><td style=text-align:left>安全地讀寫 <code>localStorage</code></td></tr><tr><td style=text-align:left><code>useFormDraft.ts</code></td><td style=text-align:left>共用 Hook：偵測、自動儲存、還原、清除</td></tr><tr><td style=text-align:left><code>EventRegistrationForm.tsx</code></td><td style=text-align:left>實際的表單元件</td></tr></tbody></table></div><h3 id=step-1定義-key-命名規則與草稿資料結構>Step 1：定義 Key 命名規則與草稿資料結構</h3><p><strong>Key 命名規則</strong>：<code>draft:{formName}:{recordId}</code></p><ul><li><strong>新增</strong>資料時還沒有 ID，就用 <code>new</code>：<code>draft:event-registration:new</code></li><li><strong>編輯</strong>既有資料時用資料 ID：<code>draft:event-registration:42</code></li></ul><p>這樣「新增中的草稿」和「編輯第 42 筆的草稿」就不會互相打架。統一用 <code>draft:</code> 開頭，之後要批次清理也很方便。</p><p><strong>資料結構</strong>除了表單內容 <code>data</code>，還多存兩個欄位：</p><ul><li><code>version</code>：<strong>開始編輯時</strong>後端資料的版本（通常就是 <code>updatedAt</code>），之後用來判斷「資料是不是已經被別人改過」</li><li><code>savedAt</code>：草稿儲存時間，用來顯示「你有一份 xx 時間的草稿」，也用來清理過期草稿</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-ts data-lang=ts><span class=line><span class=cl><span class=c1>// draftTypes.ts
+</span></span></span><span class=line><span class=cl><span class=c1></span><span class=cm>/** 存進 localStorage 的草稿格式 */</span>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kr>interface</span> <span class=nx>DraftPayload</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 表單欄位內容（只放可以被 JSON 序列化的值） */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>data</span>: <span class=kt>T</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 開始編輯時，後端資料的版本（例如 updatedAt）；新增模式沒有版本，所以是 null */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>version</span>: <span class=kt>string</span> <span class=o>|</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 草稿儲存時間（毫秒時間戳），用來判斷草稿是否太舊、該清掉 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>savedAt</span>: <span class=kt>number</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>interface</span> <span class=nx>DraftKeyOptions</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 表單名稱，例如 &#39;event-registration&#39; */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>formName</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 編輯既有資料時傳資料 ID；新增時不傳 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>recordId?</span>: <span class=kt>string</span> <span class=o>|</span> <span class=kt>number</span> <span class=o>|</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 共用電腦情境下用來隔離不同帳號的草稿 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>userId?</span>: <span class=kt>string</span> <span class=o>|</span> <span class=kt>number</span> <span class=o>|</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kr>const</span> <span class=nx>DRAFT_PREFIX</span> <span class=o>=</span> <span class=s1>&#39;draft:&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/**
+</span></span></span><span class=line><span class=cl><span class=cm> * 產生草稿 Key
+</span></span></span><span class=line><span class=cl><span class=cm> * - 新增：draft:event-registration:new
+</span></span></span><span class=line><span class=cl><span class=cm> * - 編輯：draft:event-registration:42
+</span></span></span><span class=line><span class=cl><span class=cm> * - 加上帳號：draft:u7:event-registration:42
+</span></span></span><span class=line><span class=cl><span class=cm> */</span>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>getDraftKey</span><span class=p>({</span> <span class=nx>formName</span><span class=p>,</span> <span class=nx>recordId</span><span class=p>,</span> <span class=nx>userId</span> <span class=p>}</span><span class=o>:</span> <span class=nx>DraftKeyOptions</span><span class=p>)</span><span class=o>:</span> <span class=kt>string</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>idPart</span> <span class=o>=</span> <span class=nx>recordId</span> <span class=o>??</span> <span class=s1>&#39;new&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>userPart</span> <span class=o>=</span> <span class=nx>userId</span> <span class=o>!=</span> <span class=kc>null</span> <span class=o>?</span> <span class=sb>`u</span><span class=si>${</span><span class=nx>userId</span><span class=si>}</span><span class=sb>:`</span> <span class=o>:</span> <span class=s1>&#39;&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=sb>`</span><span class=si>${</span><span class=nx>DRAFT_PREFIX</span><span class=si>}${</span><span class=nx>userPart</span><span class=si>}${</span><span class=nx>formName</span><span class=si>}</span><span class=sb>:</span><span class=si>${</span><span class=nx>idPart</span><span class=si>}</span><span class=sb>`</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><blockquote><p>型別用泛型 <code>DraftPayload&lt;T></code>，讓每張表單都能帶入自己的欄位型別，全程不需要 <code>any</code>。</p></blockquote><h3 id=step-2封裝安全的-localstorage-讀寫工具>Step 2：封裝安全的 localStorage 讀寫工具</h3><p>直接呼叫 <code>localStorage.setItem()</code> 看起來很簡單，但它其實<strong>會丟錯</strong>：</p><ul><li>容量滿了會丟 <code>QuotaExceededError</code></li><li>有些瀏覽器的隱私模式或公司電腦的安全政策，會讓 <code>localStorage</code> 整個不能用，連讀取都會丟錯</li><li><code>JSON.parse()</code> 遇到壞掉的字串也會丟錯</li></ul><p>只要有一個沒接住，整個 React 元件就會白屏。草稿只是「加分功能」，<strong>絕對不能因為它讓表單本身壞掉</strong>。所以我們把所有操作包成永遠不會丟錯的函式：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span><span class=lnt>63
+</span><span class=lnt>64
+</span><span class=lnt>65
+</span><span class=lnt>66
+</span><span class=lnt>67
+</span><span class=lnt>68
+</span><span class=lnt>69
+</span><span class=lnt>70
+</span><span class=lnt>71
+</span><span class=lnt>72
+</span><span class=lnt>73
+</span><span class=lnt>74
+</span><span class=lnt>75
+</span><span class=lnt>76
+</span><span class=lnt>77
+</span><span class=lnt>78
+</span><span class=lnt>79
+</span><span class=lnt>80
+</span><span class=lnt>81
+</span><span class=lnt>82
+</span><span class=lnt>83
+</span><span class=lnt>84
+</span><span class=lnt>85
+</span><span class=lnt>86
+</span><span class=lnt>87
+</span><span class=lnt>88
+</span><span class=lnt>89
+</span><span class=lnt>90
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-ts data-lang=ts><span class=line><span class=cl><span class=c1>// formDraftStorage.ts
+</span></span></span><span class=line><span class=cl><span class=c1></span><span class=kr>import</span> <span class=p>{</span> <span class=nx>DRAFT_PREFIX</span><span class=p>,</span> <span class=kr>type</span> <span class=nx>DraftPayload</span> <span class=p>}</span> <span class=kr>from</span> <span class=s1>&#39;./draftTypes&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/** 執行期檢查：讀出來的東西長得像不像草稿 */</span>
+</span></span><span class=line><span class=cl><span class=kd>function</span> <span class=nx>isDraftPayload</span><span class=p>(</span><span class=nx>value</span>: <span class=kt>unknown</span><span class=p>)</span><span class=o>:</span> <span class=nx>value</span> <span class=k>is</span> <span class=nx>DraftPayload</span><span class=p>&lt;</span><span class=nt>unknown</span><span class=p>&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=k>if</span> <span class=p>(</span><span class=k>typeof</span> <span class=nx>value</span> <span class=o>!==</span> <span class=s1>&#39;object&#39;</span> <span class=o>||</span> <span class=nx>value</span> <span class=o>===</span> <span class=kc>null</span><span class=p>)</span> <span class=k>return</span> <span class=kc>false</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>candidate</span> <span class=o>=</span> <span class=nx>value</span> <span class=kr>as</span> <span class=nx>Record</span><span class=p>&lt;</span><span class=nt>string</span><span class=err>,</span> <span class=na>unknown</span><span class=p>&gt;;</span>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=s1>&#39;data&#39;</span> <span class=k>in</span> <span class=nx>candidate</span> <span class=o>&amp;&amp;</span>
+</span></span><span class=line><span class=cl>    <span class=k>typeof</span> <span class=nx>candidate</span><span class=p>.</span><span class=nx>savedAt</span> <span class=o>===</span> <span class=s1>&#39;number&#39;</span> <span class=o>&amp;&amp;</span>
+</span></span><span class=line><span class=cl>    <span class=p>(</span><span class=k>typeof</span> <span class=nx>candidate</span><span class=p>.</span><span class=nx>version</span> <span class=o>===</span> <span class=s1>&#39;string&#39;</span> <span class=o>||</span> <span class=nx>candidate</span><span class=p>.</span><span class=nx>version</span> <span class=o>===</span> <span class=kc>null</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>function</span> <span class=nx>isQuotaExceededError</span><span class=p>(</span><span class=nx>error</span>: <span class=kt>unknown</span><span class=p>)</span><span class=o>:</span> <span class=kr>boolean</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=nx>error</span> <span class=k>instanceof</span> <span class=nx>DOMException</span> <span class=o>&amp;&amp;</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// Firefox 舊版用的是 NS_ERROR_DOM_QUOTA_REACHED
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=p>(</span><span class=nx>error</span><span class=p>.</span><span class=nx>name</span> <span class=o>===</span> <span class=s1>&#39;QuotaExceededError&#39;</span> <span class=o>||</span> <span class=nx>error</span><span class=p>.</span><span class=nx>name</span> <span class=o>===</span> <span class=s1>&#39;NS_ERROR_DOM_QUOTA_REACHED&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/** 讀取草稿；沒有、讀不到或資料損壞都回傳 null，絕不丟錯 */</span>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>loadDraft</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;(</span><span class=nx>key</span>: <span class=kt>string</span><span class=p>)</span><span class=o>:</span> <span class=nx>DraftPayload</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;</span> <span class=o>|</span> <span class=kc>null</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kd>let</span> <span class=nx>raw</span>: <span class=kt>string</span> <span class=o>|</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>raw</span> <span class=o>=</span> <span class=nb>window</span><span class=p>.</span><span class=nx>localStorage</span><span class=p>.</span><span class=nx>getItem</span><span class=p>(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span> <span class=k>catch</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// 某些瀏覽器的隱私模式或被停用的 storage，連讀取都會丟錯
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=k>return</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=k>if</span> <span class=p>(</span><span class=nx>raw</span> <span class=o>===</span> <span class=kc>null</span><span class=p>)</span> <span class=k>return</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kr>const</span> <span class=nx>parsed</span>: <span class=kt>unknown</span> <span class=o>=</span> <span class=nx>JSON</span><span class=p>.</span><span class=nx>parse</span><span class=p>(</span><span class=nx>raw</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=nx>isDraftPayload</span><span class=p>(</span><span class=nx>parsed</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nx>removeDraft</span><span class=p>(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=k>return</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// 這裡只驗證了外層結構，data 的內容由呼叫端保證型別一致
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=k>return</span> <span class=nx>parsed</span> <span class=kr>as</span> <span class=nx>DraftPayload</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span> <span class=k>catch</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// JSON 壞掉：留著也沒用，直接清掉
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=nx>removeDraft</span><span class=p>(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/** 寫入草稿；成功回傳 true，失敗（容量滿、storage 被停用）回傳 false */</span>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>saveDraft</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;(</span><span class=nx>key</span>: <span class=kt>string</span><span class=p>,</span> <span class=nx>data</span>: <span class=kt>T</span><span class=p>,</span> <span class=nx>version</span>: <span class=kt>string</span> <span class=o>|</span> <span class=kc>null</span><span class=p>)</span><span class=o>:</span> <span class=kr>boolean</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>payload</span>: <span class=kt>DraftPayload</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;</span> <span class=o>=</span> <span class=p>{</span> <span class=nx>data</span><span class=p>,</span> <span class=nx>version</span><span class=p>,</span> <span class=nx>savedAt</span>: <span class=kt>Date.now</span><span class=p>()</span> <span class=p>};</span>
+</span></span><span class=line><span class=cl>  <span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nb>window</span><span class=p>.</span><span class=nx>localStorage</span><span class=p>.</span><span class=nx>setItem</span><span class=p>(</span><span class=nx>key</span><span class=p>,</span> <span class=nx>JSON</span><span class=p>.</span><span class=nx>stringify</span><span class=p>(</span><span class=nx>payload</span><span class=p>));</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=kc>true</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span> <span class=k>catch</span> <span class=p>(</span><span class=nx>error</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nx>isQuotaExceededError</span><span class=p>(</span><span class=nx>error</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nx>console</span><span class=p>.</span><span class=nx>warn</span><span class=p>(</span><span class=sb>`[formDraft] localStorage 已滿，草稿「</span><span class=si>${</span><span class=nx>key</span><span class=si>}</span><span class=sb>」沒有存進去`</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=kc>false</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/** 刪除草稿 */</span>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>removeDraft</span><span class=p>(</span><span class=nx>key</span>: <span class=kt>string</span><span class=p>)</span><span class=o>:</span> <span class=k>void</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nb>window</span><span class=p>.</span><span class=nx>localStorage</span><span class=p>.</span><span class=nx>removeItem</span><span class=p>(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span> <span class=k>catch</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// 刪不掉也不影響畫面，忽略即可
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>const</span> <span class=nx>SEVEN_DAYS</span> <span class=o>=</span> <span class=mi>7</span> <span class=o>*</span> <span class=mi>24</span> <span class=o>*</span> <span class=mi>60</span> <span class=o>*</span> <span class=mi>60</span> <span class=o>*</span> <span class=mi>1000</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/** 清掉超過 maxAge 的草稿，建議在 App 啟動時呼叫一次 */</span>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>cleanupExpiredDrafts</span><span class=p>(</span><span class=nx>maxAge</span>: <span class=kt>number</span> <span class=o>=</span> <span class=nx>SEVEN_DAYS</span><span class=p>)</span><span class=o>:</span> <span class=k>void</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>now</span> <span class=o>=</span> <span class=nb>Date</span><span class=p>.</span><span class=nx>now</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>expiredKeys</span>: <span class=kt>string</span><span class=p>[]</span> <span class=o>=</span> <span class=p>[];</span>
+</span></span><span class=line><span class=cl>  <span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=p>(</span><span class=kd>let</span> <span class=nx>i</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span> <span class=nx>i</span> <span class=o>&lt;</span> <span class=nb>window</span><span class=p>.</span><span class=nx>localStorage</span><span class=p>.</span><span class=nx>length</span><span class=p>;</span> <span class=nx>i</span> <span class=o>+=</span> <span class=mi>1</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=kr>const</span> <span class=nx>key</span> <span class=o>=</span> <span class=nb>window</span><span class=p>.</span><span class=nx>localStorage</span><span class=p>.</span><span class=nx>key</span><span class=p>(</span><span class=nx>i</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=nx>key</span> <span class=o>||</span> <span class=o>!</span><span class=nx>key</span><span class=p>.</span><span class=nx>startsWith</span><span class=p>(</span><span class=nx>DRAFT_PREFIX</span><span class=p>))</span> <span class=k>continue</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>      <span class=kr>const</span> <span class=nx>draft</span> <span class=o>=</span> <span class=nx>loadDraft</span><span class=p>&lt;</span><span class=nt>unknown</span><span class=p>&gt;(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=k>if</span> <span class=p>(</span><span class=nx>draft</span> <span class=o>&amp;&amp;</span> <span class=nx>now</span> <span class=o>-</span> <span class=nx>draft</span><span class=p>.</span><span class=nx>savedAt</span> <span class=o>&gt;</span> <span class=nx>maxAge</span><span class=p>)</span> <span class=nx>expiredKeys</span><span class=p>.</span><span class=nx>push</span><span class=p>(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span> <span class=k>catch</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=c1>// 先收集再刪，避免邊跑迴圈邊刪造成 index 位移
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=nx>expiredKeys</span><span class=p>.</span><span class=nx>forEach</span><span class=p>(</span><span class=nx>removeDraft</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=關於檔案file--filelist>關於檔案（File / FileList）</h4><p><code>File</code> 物件是二進位資料，<code>JSON.stringify()</code> 遇到它只會得到一個空物件 <code>{}</code>：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-ts data-lang=ts><span class=line><span class=cl><span class=nx>JSON</span><span class=p>.</span><span class=nx>stringify</span><span class=p>({</span> <span class=nx>attachment</span>: <span class=kt>new</span> <span class=nx>File</span><span class=p>([</span><span class=s1>&#39;hello&#39;</span><span class=p>],</span> <span class=s1>&#39;a.txt&#39;</span><span class=p>)</span> <span class=p>});</span>
+</span></span><span class=line><span class=cl><span class=c1>// &#39;{&#34;attachment&#34;:{}}&#39;  ← 檔案內容完全不見了
+</span></span></span></code></pre></td></tr></table></div></div><p>雖然技術上可以轉成 Base64 字串硬塞進去，但一張照片動輒幾 MB，很快就會撐爆 5 MB 的上限。比較實際的做法是：<strong>附件不進草稿</strong>，把它放在另一個 state，並在 UI 上明確提醒使用者「還原後需要重新選擇附件」。Step 4 會示範。</p><h3 id=step-3撰寫共用的-react-hookuseformdraftts>Step 3：撰寫共用的 React Hook（<code>useFormDraft.ts</code>）</h3><blockquote><p><strong>Debounce（防抖動）</strong>：使用者連續操作時先不執行，等他「停下來」一段時間後才執行一次。</p></blockquote><p>如果每打一個字就寫一次 <code>localStorage</code>，打一句話就要寫幾十次，很浪費。加上 Debounce 之後，只有在使用者停頓約 0.5 秒時才寫入一次。</p><p>這個 Hook 的核心邏輯：</p><ol><li><strong>掛載時</strong>檢查有沒有既有草稿，並比對 <code>version</code> 判斷是否過期</li><li>表單變動後<strong>停頓約 0.5 秒</strong>（Debounce）才寫入 <code>localStorage</code></li><li>監聽 <code>beforeunload</code>，<strong>離開分頁前補存</strong>最後一次（不然最後 0.5 秒內打的字會不見）</li><li>提供 <code>restoreDraft()</code>、<code>discardDraft()</code>、<code>clearDraft()</code> 三個操作方法</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>  1
+</span><span class=lnt>  2
+</span><span class=lnt>  3
+</span><span class=lnt>  4
+</span><span class=lnt>  5
+</span><span class=lnt>  6
+</span><span class=lnt>  7
+</span><span class=lnt>  8
+</span><span class=lnt>  9
+</span><span class=lnt> 10
+</span><span class=lnt> 11
+</span><span class=lnt> 12
+</span><span class=lnt> 13
+</span><span class=lnt> 14
+</span><span class=lnt> 15
+</span><span class=lnt> 16
+</span><span class=lnt> 17
+</span><span class=lnt> 18
+</span><span class=lnt> 19
+</span><span class=lnt> 20
+</span><span class=lnt> 21
+</span><span class=lnt> 22
+</span><span class=lnt> 23
+</span><span class=lnt> 24
+</span><span class=lnt> 25
+</span><span class=lnt> 26
+</span><span class=lnt> 27
+</span><span class=lnt> 28
+</span><span class=lnt> 29
+</span><span class=lnt> 30
+</span><span class=lnt> 31
+</span><span class=lnt> 32
+</span><span class=lnt> 33
+</span><span class=lnt> 34
+</span><span class=lnt> 35
+</span><span class=lnt> 36
+</span><span class=lnt> 37
+</span><span class=lnt> 38
+</span><span class=lnt> 39
+</span><span class=lnt> 40
+</span><span class=lnt> 41
+</span><span class=lnt> 42
+</span><span class=lnt> 43
+</span><span class=lnt> 44
+</span><span class=lnt> 45
+</span><span class=lnt> 46
+</span><span class=lnt> 47
+</span><span class=lnt> 48
+</span><span class=lnt> 49
+</span><span class=lnt> 50
+</span><span class=lnt> 51
+</span><span class=lnt> 52
+</span><span class=lnt> 53
+</span><span class=lnt> 54
+</span><span class=lnt> 55
+</span><span class=lnt> 56
+</span><span class=lnt> 57
+</span><span class=lnt> 58
+</span><span class=lnt> 59
+</span><span class=lnt> 60
+</span><span class=lnt> 61
+</span><span class=lnt> 62
+</span><span class=lnt> 63
+</span><span class=lnt> 64
+</span><span class=lnt> 65
+</span><span class=lnt> 66
+</span><span class=lnt> 67
+</span><span class=lnt> 68
+</span><span class=lnt> 69
+</span><span class=lnt> 70
+</span><span class=lnt> 71
+</span><span class=lnt> 72
+</span><span class=lnt> 73
+</span><span class=lnt> 74
+</span><span class=lnt> 75
+</span><span class=lnt> 76
+</span><span class=lnt> 77
+</span><span class=lnt> 78
+</span><span class=lnt> 79
+</span><span class=lnt> 80
+</span><span class=lnt> 81
+</span><span class=lnt> 82
+</span><span class=lnt> 83
+</span><span class=lnt> 84
+</span><span class=lnt> 85
+</span><span class=lnt> 86
+</span><span class=lnt> 87
+</span><span class=lnt> 88
+</span><span class=lnt> 89
+</span><span class=lnt> 90
+</span><span class=lnt> 91
+</span><span class=lnt> 92
+</span><span class=lnt> 93
+</span><span class=lnt> 94
+</span><span class=lnt> 95
+</span><span class=lnt> 96
+</span><span class=lnt> 97
+</span><span class=lnt> 98
+</span><span class=lnt> 99
+</span><span class=lnt>100
+</span><span class=lnt>101
+</span><span class=lnt>102
+</span><span class=lnt>103
+</span><span class=lnt>104
+</span><span class=lnt>105
+</span><span class=lnt>106
+</span><span class=lnt>107
+</span><span class=lnt>108
+</span><span class=lnt>109
+</span><span class=lnt>110
+</span><span class=lnt>111
+</span><span class=lnt>112
+</span><span class=lnt>113
+</span><span class=lnt>114
+</span><span class=lnt>115
+</span><span class=lnt>116
+</span><span class=lnt>117
+</span><span class=lnt>118
+</span><span class=lnt>119
+</span><span class=lnt>120
+</span><span class=lnt>121
+</span><span class=lnt>122
+</span><span class=lnt>123
+</span><span class=lnt>124
+</span><span class=lnt>125
+</span><span class=lnt>126
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-ts data-lang=ts><span class=line><span class=cl><span class=c1>// useFormDraft.ts
+</span></span></span><span class=line><span class=cl><span class=c1></span><span class=kr>import</span> <span class=p>{</span> <span class=nx>useCallback</span><span class=p>,</span> <span class=nx>useEffect</span><span class=p>,</span> <span class=nx>useRef</span><span class=p>,</span> <span class=nx>useState</span> <span class=p>}</span> <span class=kr>from</span> <span class=s1>&#39;react&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=kr>import</span> <span class=kr>type</span> <span class=p>{</span> <span class=nx>DraftPayload</span> <span class=p>}</span> <span class=kr>from</span> <span class=s1>&#39;./draftTypes&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=kr>import</span> <span class=p>{</span> <span class=nx>loadDraft</span><span class=p>,</span> <span class=nx>removeDraft</span><span class=p>,</span> <span class=nx>saveDraft</span> <span class=p>}</span> <span class=kr>from</span> <span class=s1>&#39;./formDraftStorage&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>interface</span> <span class=nx>UseFormDraftOptions</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** getDraftKey() 產生的 Key */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>key</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 目前的表單值（只放可序列化的欄位） */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>values</span>: <span class=kt>T</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 目前後端資料的版本（updatedAt）；新增模式傳 null */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>version</span>: <span class=kt>string</span> <span class=o>|</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 使用者按「還原」時，把草稿內容套回表單 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>onRestore</span><span class=o>:</span> <span class=p>(</span><span class=nx>data</span>: <span class=kt>T</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=k>void</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 資料還沒載入完成時傳 false，避免把「空白表單」當成草稿存起來 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>enabled?</span>: <span class=kt>boolean</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 停頓多久才寫入，預設 500ms */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>delay?</span>: <span class=kt>number</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>interface</span> <span class=nx>UseFormDraftResult</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 偵測到、但使用者還沒決定要不要還原的草稿 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>pendingDraft</span>: <span class=kt>DraftPayload</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;</span> <span class=o>|</span> <span class=kc>null</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 草稿的版本和目前後端資料不同（資料已被其他人更新） */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>isOutdated</span>: <span class=kt>boolean</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 還原草稿 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>restoreDraft</span><span class=o>:</span> <span class=p>()</span> <span class=o>=&gt;</span> <span class=k>void</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 捨棄草稿，以目前畫面上的資料為準 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>discardDraft</span><span class=o>:</span> <span class=p>()</span> <span class=o>=&gt;</span> <span class=k>void</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 送出成功或按「取消」時呼叫：刪掉草稿並停止這次的補存 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>clearDraft</span><span class=o>:</span> <span class=p>()</span> <span class=o>=&gt;</span> <span class=k>void</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>useFormDraft</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;({</span>
+</span></span><span class=line><span class=cl>  <span class=nx>key</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>values</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>version</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>onRestore</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>enabled</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>delay</span> <span class=o>=</span> <span class=mi>500</span><span class=p>,</span>
+</span></span><span class=line><span class=cl><span class=p>}</span><span class=o>:</span> <span class=nx>UseFormDraftOptions</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;)</span><span class=o>:</span> <span class=nx>UseFormDraftResult</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=p>[</span><span class=nx>pendingDraft</span><span class=p>,</span> <span class=nx>setPendingDraft</span><span class=p>]</span> <span class=o>=</span> <span class=nx>useState</span><span class=p>&lt;</span><span class=nt>DraftPayload</span><span class=err>&lt;</span><span class=na>T</span><span class=p>&gt;</span> <span class=o>|</span> <span class=kc>null</span><span class=o>&gt;</span><span class=p>(</span><span class=kc>null</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=c1>// ready = 使用者已經處理完草稿（或根本沒有草稿），可以開始自動儲存
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=kr>const</span> <span class=p>[</span><span class=nx>ready</span><span class=p>,</span> <span class=nx>setReady</span><span class=p>]</span> <span class=o>=</span> <span class=nx>useState</span><span class=p>(</span><span class=kc>false</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// 用 ref 存最新值，讓 beforeunload 這類事件拿到的不是舊的 closure
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=kr>const</span> <span class=nx>valuesRef</span> <span class=o>=</span> <span class=nx>useRef</span><span class=p>(</span><span class=nx>values</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>versionRef</span> <span class=o>=</span> <span class=nx>useRef</span><span class=p>(</span><span class=nx>version</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nx>useEffect</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>valuesRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nx>values</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nx>versionRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nx>version</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=p>});</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// baseline = 「最後一次已經存好（或不需要存）」的內容，用來判斷有沒有新的變動
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=kr>const</span> <span class=nx>baselineRef</span> <span class=o>=</span> <span class=nx>useRef</span><span class=p>(</span><span class=s1>&#39;&#39;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>timerRef</span> <span class=o>=</span> <span class=nx>useRef</span><span class=p>&lt;</span><span class=nt>number</span> <span class=err>|</span> <span class=na>undefined</span><span class=p>&gt;(</span><span class=kc>undefined</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// 1. 掛載（或 key 改變）時檢查有沒有草稿
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=nx>useEffect</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=nx>enabled</span><span class=p>)</span> <span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kr>const</span> <span class=nx>draft</span> <span class=o>=</span> <span class=nx>loadDraft</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nx>draft</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nx>setPendingDraft</span><span class=p>(</span><span class=nx>draft</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=nx>setReady</span><span class=p>(</span><span class=kc>false</span><span class=p>);</span> <span class=c1>// 先等使用者決定，不然自動儲存會把草稿蓋掉
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=p>}</span> <span class=k>else</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nx>setPendingDraft</span><span class=p>(</span><span class=kc>null</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=nx>baselineRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nx>JSON</span><span class=p>.</span><span class=nx>stringify</span><span class=p>(</span><span class=nx>valuesRef</span><span class=p>.</span><span class=nx>current</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=nx>setReady</span><span class=p>(</span><span class=kc>true</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span> <span class=p>[</span><span class=nx>key</span><span class=p>,</span> <span class=nx>enabled</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// 立刻把目前內容寫進 localStorage（內容沒變就跳過）
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=kr>const</span> <span class=nx>flush</span> <span class=o>=</span> <span class=nx>useCallback</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nb>window</span><span class=p>.</span><span class=nx>clearTimeout</span><span class=p>(</span><span class=nx>timerRef</span><span class=p>.</span><span class=nx>current</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=kr>const</span> <span class=nx>serialized</span> <span class=o>=</span> <span class=nx>JSON</span><span class=p>.</span><span class=nx>stringify</span><span class=p>(</span><span class=nx>valuesRef</span><span class=p>.</span><span class=nx>current</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nx>serialized</span> <span class=o>===</span> <span class=nx>baselineRef</span><span class=p>.</span><span class=nx>current</span><span class=p>)</span> <span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nx>saveDraft</span><span class=p>(</span><span class=nx>key</span><span class=p>,</span> <span class=nx>valuesRef</span><span class=p>.</span><span class=nx>current</span><span class=p>,</span> <span class=nx>versionRef</span><span class=p>.</span><span class=nx>current</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nx>baselineRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nx>serialized</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span> <span class=p>[</span><span class=nx>key</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// 2. 表單變動後停頓 delay 毫秒才寫入（Debounce）
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=nx>useEffect</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=nx>enabled</span> <span class=o>||</span> <span class=o>!</span><span class=nx>ready</span><span class=p>)</span> <span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nx>timerRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nb>window</span><span class=p>.</span><span class=nx>setTimeout</span><span class=p>(</span><span class=nx>flush</span><span class=p>,</span> <span class=nx>delay</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=p>()</span> <span class=o>=&gt;</span> <span class=nb>window</span><span class=p>.</span><span class=nx>clearTimeout</span><span class=p>(</span><span class=nx>timerRef</span><span class=p>.</span><span class=nx>current</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span> <span class=p>[</span><span class=nx>values</span><span class=p>,</span> <span class=nx>enabled</span><span class=p>,</span> <span class=nx>ready</span><span class=p>,</span> <span class=nx>delay</span><span class=p>,</span> <span class=nx>flush</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// 3. 離開分頁前補存；元件卸載（例如按 X 關閉 Modal）時也補存
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=nx>useEffect</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=nx>enabled</span> <span class=o>||</span> <span class=o>!</span><span class=nx>ready</span><span class=p>)</span> <span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nb>window</span><span class=p>.</span><span class=nx>addEventListener</span><span class=p>(</span><span class=s1>&#39;beforeunload&#39;</span><span class=p>,</span> <span class=nx>flush</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=p>()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nb>window</span><span class=p>.</span><span class=nx>removeEventListener</span><span class=p>(</span><span class=s1>&#39;beforeunload&#39;</span><span class=p>,</span> <span class=nx>flush</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=nx>flush</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=p>};</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span> <span class=p>[</span><span class=nx>enabled</span><span class=p>,</span> <span class=nx>ready</span><span class=p>,</span> <span class=nx>flush</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// 4. 三個操作方法
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=kr>const</span> <span class=nx>restoreDraft</span> <span class=o>=</span> <span class=nx>useCallback</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=nx>pendingDraft</span><span class=p>)</span> <span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// 草稿本來就在 localStorage 裡，把它當成 baseline，不用再存一次
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=nx>baselineRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nx>JSON</span><span class=p>.</span><span class=nx>stringify</span><span class=p>(</span><span class=nx>pendingDraft</span><span class=p>.</span><span class=nx>data</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nx>onRestore</span><span class=p>(</span><span class=nx>pendingDraft</span><span class=p>.</span><span class=nx>data</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nx>setPendingDraft</span><span class=p>(</span><span class=kc>null</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nx>setReady</span><span class=p>(</span><span class=kc>true</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span> <span class=p>[</span><span class=nx>pendingDraft</span><span class=p>,</span> <span class=nx>onRestore</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>discardDraft</span> <span class=o>=</span> <span class=nx>useCallback</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>removeDraft</span><span class=p>(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nx>baselineRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nx>JSON</span><span class=p>.</span><span class=nx>stringify</span><span class=p>(</span><span class=nx>valuesRef</span><span class=p>.</span><span class=nx>current</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nx>setPendingDraft</span><span class=p>(</span><span class=kc>null</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nx>setReady</span><span class=p>(</span><span class=kc>true</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span> <span class=p>[</span><span class=nx>key</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>clearDraft</span> <span class=o>=</span> <span class=nx>useCallback</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nb>window</span><span class=p>.</span><span class=nx>clearTimeout</span><span class=p>(</span><span class=nx>timerRef</span><span class=p>.</span><span class=nx>current</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nx>removeDraft</span><span class=p>(</span><span class=nx>key</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// 把目前內容當成「已處理」，卸載時的補存就不會又把草稿寫回去
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=nx>baselineRef</span><span class=p>.</span><span class=nx>current</span> <span class=o>=</span> <span class=nx>JSON</span><span class=p>.</span><span class=nx>stringify</span><span class=p>(</span><span class=nx>valuesRef</span><span class=p>.</span><span class=nx>current</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span> <span class=p>[</span><span class=nx>key</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>isOutdated</span> <span class=o>=</span> <span class=nx>pendingDraft</span> <span class=o>!==</span> <span class=kc>null</span> <span class=o>&amp;&amp;</span> <span class=nx>pendingDraft</span><span class=p>.</span><span class=nx>version</span> <span class=o>!==</span> <span class=nx>version</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=p>{</span> <span class=nx>pendingDraft</span><span class=p>,</span> <span class=nx>isOutdated</span><span class=p>,</span> <span class=nx>restoreDraft</span><span class=p>,</span> <span class=nx>discardDraft</span><span class=p>,</span> <span class=nx>clearDraft</span> <span class=p>};</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>有兩個細節特別值得注意：</p><ul><li><strong>偵測到草稿時，先暫停自動儲存（<code>ready = false</code>）</strong>。不然表單一打開，Debounce 就會把「空白的表單」存進去，把使用者還沒決定要不要還原的草稿蓋掉。這是最容易漏掉的 bug。</li><li><strong><code>baselineRef</code> 用來判斷「真的有改東西才存」</strong>。只是打開表單、什麼都沒動就關掉，不應該產生一份草稿。</li></ul><h3 id=step-4整合到活動報名表元件>Step 4：整合到「活動報名表」元件</h3><p>最後把 Hook 接到表單上。重點有三個：</p><p><strong>1. 提示列 UI</strong>：偵測到草稿時顯示「還原」與「捨棄」按鈕；如果 <code>isOutdated</code> 為 <code>true</code>，再多顯示一行「資料已被其他人更新」的警告。</p><p><strong>2. 生命週期連動</strong>：這是整個功能最需要想清楚的地方。</p><div class=table-wrapper><table><thead><tr><th style=text-align:left>使用者動作</th><th style=text-align:left>草稿怎麼處理</th><th style=text-align:left>原因</th></tr></thead><tbody><tr><td style=text-align:left>送出成功</td><td style=text-align:left><code>clearDraft()</code></td><td style=text-align:left>資料已經存進後端，草稿沒用了</td></tr><tr><td style=text-align:left>按「取消」</td><td style=text-align:left><code>clearDraft()</code></td><td style=text-align:left>使用者明確表示不要這些內容</td></tr><tr><td style=text-align:left>按 <code>X</code> 關閉 / 誤關分頁</td><td style=text-align:left>保留</td><td style=text-align:left>可能是手滑，下次打開再問他</td></tr><tr><td style=text-align:left>送出失敗</td><td style=text-align:left>保留</td><td style=text-align:left>讓使用者稍後再試</td></tr></tbody></table></div><p><strong>3. 附件提醒</strong>：附件放在獨立的 <code>attachment</code> state，不進草稿，並在提示列告訴使用者還原後要重新選擇。</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>  1
+</span><span class=lnt>  2
+</span><span class=lnt>  3
+</span><span class=lnt>  4
+</span><span class=lnt>  5
+</span><span class=lnt>  6
+</span><span class=lnt>  7
+</span><span class=lnt>  8
+</span><span class=lnt>  9
+</span><span class=lnt> 10
+</span><span class=lnt> 11
+</span><span class=lnt> 12
+</span><span class=lnt> 13
+</span><span class=lnt> 14
+</span><span class=lnt> 15
+</span><span class=lnt> 16
+</span><span class=lnt> 17
+</span><span class=lnt> 18
+</span><span class=lnt> 19
+</span><span class=lnt> 20
+</span><span class=lnt> 21
+</span><span class=lnt> 22
+</span><span class=lnt> 23
+</span><span class=lnt> 24
+</span><span class=lnt> 25
+</span><span class=lnt> 26
+</span><span class=lnt> 27
+</span><span class=lnt> 28
+</span><span class=lnt> 29
+</span><span class=lnt> 30
+</span><span class=lnt> 31
+</span><span class=lnt> 32
+</span><span class=lnt> 33
+</span><span class=lnt> 34
+</span><span class=lnt> 35
+</span><span class=lnt> 36
+</span><span class=lnt> 37
+</span><span class=lnt> 38
+</span><span class=lnt> 39
+</span><span class=lnt> 40
+</span><span class=lnt> 41
+</span><span class=lnt> 42
+</span><span class=lnt> 43
+</span><span class=lnt> 44
+</span><span class=lnt> 45
+</span><span class=lnt> 46
+</span><span class=lnt> 47
+</span><span class=lnt> 48
+</span><span class=lnt> 49
+</span><span class=lnt> 50
+</span><span class=lnt> 51
+</span><span class=lnt> 52
+</span><span class=lnt> 53
+</span><span class=lnt> 54
+</span><span class=lnt> 55
+</span><span class=lnt> 56
+</span><span class=lnt> 57
+</span><span class=lnt> 58
+</span><span class=lnt> 59
+</span><span class=lnt> 60
+</span><span class=lnt> 61
+</span><span class=lnt> 62
+</span><span class=lnt> 63
+</span><span class=lnt> 64
+</span><span class=lnt> 65
+</span><span class=lnt> 66
+</span><span class=lnt> 67
+</span><span class=lnt> 68
+</span><span class=lnt> 69
+</span><span class=lnt> 70
+</span><span class=lnt> 71
+</span><span class=lnt> 72
+</span><span class=lnt> 73
+</span><span class=lnt> 74
+</span><span class=lnt> 75
+</span><span class=lnt> 76
+</span><span class=lnt> 77
+</span><span class=lnt> 78
+</span><span class=lnt> 79
+</span><span class=lnt> 80
+</span><span class=lnt> 81
+</span><span class=lnt> 82
+</span><span class=lnt> 83
+</span><span class=lnt> 84
+</span><span class=lnt> 85
+</span><span class=lnt> 86
+</span><span class=lnt> 87
+</span><span class=lnt> 88
+</span><span class=lnt> 89
+</span><span class=lnt> 90
+</span><span class=lnt> 91
+</span><span class=lnt> 92
+</span><span class=lnt> 93
+</span><span class=lnt> 94
+</span><span class=lnt> 95
+</span><span class=lnt> 96
+</span><span class=lnt> 97
+</span><span class=lnt> 98
+</span><span class=lnt> 99
+</span><span class=lnt>100
+</span><span class=lnt>101
+</span><span class=lnt>102
+</span><span class=lnt>103
+</span><span class=lnt>104
+</span><span class=lnt>105
+</span><span class=lnt>106
+</span><span class=lnt>107
+</span><span class=lnt>108
+</span><span class=lnt>109
+</span><span class=lnt>110
+</span><span class=lnt>111
+</span><span class=lnt>112
+</span><span class=lnt>113
+</span><span class=lnt>114
+</span><span class=lnt>115
+</span><span class=lnt>116
+</span><span class=lnt>117
+</span><span class=lnt>118
+</span><span class=lnt>119
+</span><span class=lnt>120
+</span><span class=lnt>121
+</span><span class=lnt>122
+</span><span class=lnt>123
+</span><span class=lnt>124
+</span><span class=lnt>125
+</span><span class=lnt>126
+</span><span class=lnt>127
+</span><span class=lnt>128
+</span><span class=lnt>129
+</span><span class=lnt>130
+</span><span class=lnt>131
+</span><span class=lnt>132
+</span><span class=lnt>133
+</span><span class=lnt>134
+</span><span class=lnt>135
+</span><span class=lnt>136
+</span><span class=lnt>137
+</span><span class=lnt>138
+</span><span class=lnt>139
+</span><span class=lnt>140
+</span><span class=lnt>141
+</span><span class=lnt>142
+</span><span class=lnt>143
+</span><span class=lnt>144
+</span><span class=lnt>145
+</span><span class=lnt>146
+</span><span class=lnt>147
+</span><span class=lnt>148
+</span><span class=lnt>149
+</span><span class=lnt>150
+</span><span class=lnt>151
+</span><span class=lnt>152
+</span><span class=lnt>153
+</span><span class=lnt>154
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-tsx data-lang=tsx><span class=line><span class=cl><span class=c1>// EventRegistrationForm.tsx
+</span></span></span><span class=line><span class=cl><span class=c1></span><span class=kr>import</span> <span class=p>{</span> <span class=nx>useState</span><span class=p>,</span> <span class=kr>type</span> <span class=nx>FormEvent</span> <span class=p>}</span> <span class=kr>from</span> <span class=s1>&#39;react&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=kr>import</span> <span class=p>{</span> <span class=nx>getDraftKey</span> <span class=p>}</span> <span class=kr>from</span> <span class=s1>&#39;./draftTypes&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=kr>import</span> <span class=p>{</span> <span class=nx>useFormDraft</span> <span class=p>}</span> <span class=kr>from</span> <span class=s1>&#39;./useFormDraft&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>type</span> <span class=nx>DietaryOption</span> <span class=o>=</span> <span class=s1>&#39;none&#39;</span> <span class=o>|</span> <span class=s1>&#39;vegetarian&#39;</span> <span class=o>|</span> <span class=s1>&#39;vegan&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/** 會存進草稿的欄位：全部都是字串、數字這類可序列化的值 */</span>
+</span></span><span class=line><span class=cl><span class=kr>interface</span> <span class=nx>EventRegistrationValues</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>contactName</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>email</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>phone</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>participants</span>: <span class=kt>number</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>dietary</span>: <span class=kt>DietaryOption</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>note</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/** 後端回來的資料 */</span>
+</span></span><span class=line><span class=cl><span class=kr>interface</span> <span class=nx>EventRegistration</span> <span class=kr>extends</span> <span class=nx>EventRegistrationValues</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>id</span>: <span class=kt>number</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>updatedAt</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>interface</span> <span class=nx>EventRegistrationFormProps</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>userId</span>: <span class=kt>string</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=cm>/** 編輯模式才會有；新增模式不傳 */</span>
+</span></span><span class=line><span class=cl>  <span class=nx>record?</span>: <span class=kt>EventRegistration</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>onSubmit</span><span class=o>:</span> <span class=p>(</span><span class=nx>values</span>: <span class=kt>EventRegistrationValues</span><span class=p>,</span> <span class=nx>attachment</span>: <span class=kt>File</span> <span class=o>|</span> <span class=kc>null</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>Promise</span><span class=p>&lt;</span><span class=nt>void</span><span class=p>&gt;;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>onClose</span><span class=o>:</span> <span class=p>()</span> <span class=o>=&gt;</span> <span class=k>void</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>const</span> <span class=nx>EMPTY_VALUES</span>: <span class=kt>EventRegistrationValues</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>contactName</span><span class=o>:</span> <span class=s1>&#39;&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>email</span><span class=o>:</span> <span class=s1>&#39;&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>phone</span><span class=o>:</span> <span class=s1>&#39;&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>participants</span>: <span class=kt>1</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>dietary</span><span class=o>:</span> <span class=s1>&#39;none&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nx>note</span><span class=o>:</span> <span class=s1>&#39;&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl><span class=p>};</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>function</span> <span class=nx>toFormValues</span><span class=p>(</span><span class=nx>record?</span>: <span class=kt>EventRegistration</span><span class=p>)</span><span class=o>:</span> <span class=nx>EventRegistrationValues</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=nx>record</span><span class=p>)</span> <span class=k>return</span> <span class=nx>EMPTY_VALUES</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=p>{</span> <span class=nx>contactName</span><span class=p>,</span> <span class=nx>email</span><span class=p>,</span> <span class=nx>phone</span><span class=p>,</span> <span class=nx>participants</span><span class=p>,</span> <span class=nx>dietary</span><span class=p>,</span> <span class=nx>note</span> <span class=p>}</span> <span class=o>=</span> <span class=nx>record</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=p>{</span> <span class=nx>contactName</span><span class=p>,</span> <span class=nx>email</span><span class=p>,</span> <span class=nx>phone</span><span class=p>,</span> <span class=nx>participants</span><span class=p>,</span> <span class=nx>dietary</span><span class=p>,</span> <span class=nx>note</span> <span class=p>};</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>function</span> <span class=nx>formatTime</span><span class=p>(</span><span class=nx>timestamp</span>: <span class=kt>number</span><span class=p>)</span><span class=o>:</span> <span class=kt>string</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=k>new</span> <span class=nb>Date</span><span class=p>(</span><span class=nx>timestamp</span><span class=p>).</span><span class=nx>toLocaleString</span><span class=p>(</span><span class=s1>&#39;zh-TW&#39;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>EventRegistrationForm</span><span class=p>({</span> <span class=nx>userId</span><span class=p>,</span> <span class=nx>record</span><span class=p>,</span> <span class=nx>onSubmit</span><span class=p>,</span> <span class=nx>onClose</span> <span class=p>}</span><span class=o>:</span> <span class=nx>EventRegistrationFormProps</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=p>[</span><span class=nx>values</span><span class=p>,</span> <span class=nx>setValues</span><span class=p>]</span> <span class=o>=</span> <span class=nx>useState</span><span class=p>&lt;</span><span class=nt>EventRegistrationValues</span><span class=p>&gt;(()</span> <span class=o>=&gt;</span> <span class=nx>toFormValues</span><span class=p>(</span><span class=nx>record</span><span class=p>));</span>
+</span></span><span class=line><span class=cl>  <span class=c1>// File 無法序列化，所以附件放在另一個 state，不進草稿
+</span></span></span><span class=line><span class=cl><span class=c1></span>  <span class=kr>const</span> <span class=p>[</span><span class=nx>attachment</span><span class=p>,</span> <span class=nx>setAttachment</span><span class=p>]</span> <span class=o>=</span> <span class=nx>useState</span><span class=p>&lt;</span><span class=nt>File</span> <span class=err>|</span> <span class=na>null</span><span class=p>&gt;(</span><span class=kc>null</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=p>[</span><span class=nx>submitting</span><span class=p>,</span> <span class=nx>setSubmitting</span><span class=p>]</span> <span class=o>=</span> <span class=nx>useState</span><span class=p>(</span><span class=kc>false</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=p>{</span> <span class=nx>pendingDraft</span><span class=p>,</span> <span class=nx>isOutdated</span><span class=p>,</span> <span class=nx>restoreDraft</span><span class=p>,</span> <span class=nx>discardDraft</span><span class=p>,</span> <span class=nx>clearDraft</span> <span class=p>}</span> <span class=o>=</span> <span class=nx>useFormDraft</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>    <span class=nx>key</span>: <span class=kt>getDraftKey</span><span class=p>({</span> <span class=nx>formName</span><span class=o>:</span> <span class=s1>&#39;event-registration&#39;</span><span class=p>,</span> <span class=nx>recordId</span>: <span class=kt>record?.id</span><span class=p>,</span> <span class=nx>userId</span> <span class=p>}),</span>
+</span></span><span class=line><span class=cl>    <span class=nx>values</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=nx>version</span>: <span class=kt>record?.updatedAt</span> <span class=o>??</span> <span class=kc>null</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=nx>onRestore</span>: <span class=kt>setValues</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=p>});</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kd>function</span> <span class=nx>updateField</span><span class=p>&lt;</span><span class=nt>K</span> <span class=na>extends</span> <span class=na>keyof</span> <span class=na>EventRegistrationValues</span><span class=p>&gt;(</span><span class=nx>field</span>: <span class=kt>K</span><span class=p>,</span> <span class=nx>value</span>: <span class=kt>EventRegistrationValues</span><span class=p>[</span><span class=nx>K</span><span class=p>])</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>setValues</span><span class=p>((</span><span class=nx>prev</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=p>({</span> <span class=p>...</span><span class=nx>prev</span><span class=p>,</span> <span class=p>[</span><span class=nx>field</span><span class=p>]</span><span class=o>:</span> <span class=nx>value</span> <span class=p>}));</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kr>async</span> <span class=kd>function</span> <span class=nx>handleSubmit</span><span class=p>(</span><span class=nx>event</span>: <span class=kt>FormEvent</span><span class=p>&lt;</span><span class=nt>HTMLFormElement</span><span class=p>&gt;)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>event</span><span class=p>.</span><span class=nx>preventDefault</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=nx>setSubmitting</span><span class=p>(</span><span class=kc>true</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=k>await</span> <span class=nx>onSubmit</span><span class=p>(</span><span class=nx>values</span><span class=p>,</span> <span class=nx>attachment</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>      <span class=nx>clearDraft</span><span class=p>();</span> <span class=c1>// 送出成功：草稿已經沒用了
+</span></span></span><span class=line><span class=cl><span class=c1></span>      <span class=nx>onClose</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span> <span class=k>catch</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=c1>// 送出失敗：保留草稿，使用者可以稍後再試
+</span></span></span><span class=line><span class=cl><span class=c1></span>      <span class=nx>setSubmitting</span><span class=p>(</span><span class=kc>false</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kd>function</span> <span class=nx>handleCancel() {</span>
+</span></span><span class=line><span class=cl>    <span class=nx>clearDraft</span><span class=p>();</span> <span class=c1>// 主動取消：使用者明確表示不要這些內容
+</span></span></span><span class=line><span class=cl><span class=c1></span>    <span class=nx>onClose</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>div</span> <span class=na>className</span><span class=o>=</span><span class=s>&#34;modal&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=p>{</span><span class=cm>/* 按 X：只關閉，不清草稿 */</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>&lt;</span><span class=nt>button</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;button&#34;</span> <span class=na>className</span><span class=o>=</span><span class=s>&#34;modal-close&#34;</span> <span class=na>aria-label</span><span class=o>=</span><span class=s>&#34;關閉&#34;</span> <span class=na>onClick</span><span class=o>=</span><span class=p>{</span><span class=nx>onClose</span><span class=p>}&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=err>×</span>
+</span></span><span class=line><span class=cl>      <span class=p>&lt;/</span><span class=nt>button</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=p>{</span><span class=nx>pendingDraft</span> <span class=o>&amp;&amp;</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>div</span> <span class=na>className</span><span class=o>=</span><span class=s>&#34;draft-banner&#34;</span> <span class=na>role</span><span class=o>=</span><span class=s>&#34;status&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>p</span><span class=p>&gt;</span><span class=err>你有一份</span> <span class=p>{</span><span class=nx>formatTime</span><span class=p>(</span><span class=nx>pendingDraft</span><span class=p>.</span><span class=nx>savedAt</span><span class=p>)}</span> <span class=err>未送出的草稿，要還原嗎？</span><span class=p>&lt;/</span><span class=nt>p</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>{</span><span class=nx>isOutdated</span> <span class=o>&amp;&amp;</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>            <span class=p>&lt;</span><span class=nt>p</span> <span class=na>className</span><span class=o>=</span><span class=s>&#34;draft-banner-warning&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=err>⚠️</span> <span class=err>這筆資料在你存草稿之後已被其他人更新，還原會蓋掉對方的修改，請先確認內容。</span>
+</span></span><span class=line><span class=cl>            <span class=p>&lt;/</span><span class=nt>p</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>)}</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>p</span> <span class=na>className</span><span class=o>=</span><span class=s>&#34;draft-banner-hint&#34;</span><span class=p>&gt;</span><span class=err>附件無法存進草稿，還原後需要重新選擇檔案。</span><span class=p>&lt;/</span><span class=nt>p</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>button</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;button&#34;</span> <span class=na>onClick</span><span class=o>=</span><span class=p>{</span><span class=nx>restoreDraft</span><span class=p>}&gt;</span><span class=err>還原</span><span class=p>&lt;/</span><span class=nt>button</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>button</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;button&#34;</span> <span class=na>onClick</span><span class=o>=</span><span class=p>{</span><span class=nx>discardDraft</span><span class=p>}&gt;</span><span class=err>捨棄</span><span class=p>&lt;/</span><span class=nt>button</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>div</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=p>)}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=p>&lt;</span><span class=nt>form</span> <span class=na>onSubmit</span><span class=o>=</span><span class=p>{</span><span class=nx>handleSubmit</span><span class=p>}&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=err>聯絡人</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>input</span> <span class=na>value</span><span class=o>=</span><span class=p>{</span><span class=nx>values</span><span class=p>.</span><span class=nx>contactName</span><span class=p>}</span> <span class=na>onChange</span><span class=o>=</span><span class=p>{(</span><span class=nx>e</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>updateField</span><span class=p>(</span><span class=s1>&#39;contactName&#39;</span><span class=p>,</span> <span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span><span class=p>)}</span> <span class=na>required</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=nx>Email</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>input</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;email&#34;</span> <span class=na>value</span><span class=o>=</span><span class=p>{</span><span class=nx>values</span><span class=p>.</span><span class=nx>email</span><span class=p>}</span> <span class=na>onChange</span><span class=o>=</span><span class=p>{(</span><span class=nx>e</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>updateField</span><span class=p>(</span><span class=s1>&#39;email&#39;</span><span class=p>,</span> <span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span><span class=p>)}</span> <span class=na>required</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=err>電話</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>input</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;tel&#34;</span> <span class=na>value</span><span class=o>=</span><span class=p>{</span><span class=nx>values</span><span class=p>.</span><span class=nx>phone</span><span class=p>}</span> <span class=na>onChange</span><span class=o>=</span><span class=p>{(</span><span class=nx>e</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>updateField</span><span class=p>(</span><span class=s1>&#39;phone&#39;</span><span class=p>,</span> <span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span><span class=p>)}</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=err>報名人數</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>input</span>
+</span></span><span class=line><span class=cl>            <span class=na>type</span><span class=o>=</span><span class=s>&#34;number&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=na>min</span><span class=o>=</span><span class=p>{</span><span class=mi>1</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=na>value</span><span class=o>=</span><span class=p>{</span><span class=nx>values</span><span class=p>.</span><span class=nx>participants</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=na>onChange</span><span class=o>=</span><span class=p>{(</span><span class=nx>e</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>updateField</span><span class=p>(</span><span class=s1>&#39;participants&#39;</span><span class=p>,</span> <span class=nb>Number</span><span class=p>(</span><span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span><span class=p>))}</span>
+</span></span><span class=line><span class=cl>          <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=err>飲食需求</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>select</span>
+</span></span><span class=line><span class=cl>            <span class=na>value</span><span class=o>=</span><span class=p>{</span><span class=nx>values</span><span class=p>.</span><span class=nx>dietary</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=na>onChange</span><span class=o>=</span><span class=p>{(</span><span class=nx>e</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>updateField</span><span class=p>(</span><span class=s1>&#39;dietary&#39;</span><span class=p>,</span> <span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span> <span class=kr>as</span> <span class=nx>DietaryOption</span><span class=p>)}</span>
+</span></span><span class=line><span class=cl>          <span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>            <span class=p>&lt;</span><span class=nt>option</span> <span class=na>value</span><span class=o>=</span><span class=s>&#34;none&#34;</span><span class=p>&gt;</span><span class=err>無</span><span class=p>&lt;/</span><span class=nt>option</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>            <span class=p>&lt;</span><span class=nt>option</span> <span class=na>value</span><span class=o>=</span><span class=s>&#34;vegetarian&#34;</span><span class=p>&gt;</span><span class=err>蛋奶素</span><span class=p>&lt;/</span><span class=nt>option</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>            <span class=p>&lt;</span><span class=nt>option</span> <span class=na>value</span><span class=o>=</span><span class=s>&#34;vegan&#34;</span><span class=p>&gt;</span><span class=err>全素</span><span class=p>&lt;/</span><span class=nt>option</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;/</span><span class=nt>select</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=err>備註</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>textarea</span> <span class=na>value</span><span class=o>=</span><span class=p>{</span><span class=nx>values</span><span class=p>.</span><span class=nx>note</span><span class=p>}</span> <span class=na>onChange</span><span class=o>=</span><span class=p>{(</span><span class=nx>e</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>updateField</span><span class=p>(</span><span class=s1>&#39;note&#39;</span><span class=p>,</span> <span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span><span class=p>)}</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=err>附件（不會存進草稿）</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>input</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;file&#34;</span> <span class=na>onChange</span><span class=o>=</span><span class=p>{(</span><span class=nx>e</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>setAttachment</span><span class=p>(</span><span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>files</span><span class=o>?</span><span class=p>.[</span><span class=mi>0</span><span class=p>]</span> <span class=o>??</span> <span class=kc>null</span><span class=p>)}</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;/</span><span class=nt>label</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>button</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;button&#34;</span> <span class=na>onClick</span><span class=o>=</span><span class=p>{</span><span class=nx>handleCancel</span><span class=p>}&gt;</span><span class=err>取消</span><span class=p>&lt;/</span><span class=nt>button</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>&lt;</span><span class=nt>button</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;submit&#34;</span> <span class=na>disabled</span><span class=o>=</span><span class=p>{</span><span class=nx>submitting</span><span class=p>}&gt;{</span><span class=nx>submitting</span> <span class=o>?</span> <span class=s1>&#39;送出中…&#39;</span> <span class=o>:</span> <span class=s1>&#39;送出&#39;</span><span class=p>}&lt;/</span><span class=nt>button</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=p>&lt;/</span><span class=nt>form</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;/</span><span class=nt>div</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><blockquote><p>如果你的表單在編輯模式需要先打 API 拿資料，記得在資料載入完成前傳 <code>enabled: false</code> 給 <code>useFormDraft</code>，不然 Hook 會把還沒載入的空白表單當成「使用者的修改」存起來。</p></blockquote><hr><h2 id=實務上容易踩的-5-個坑>實務上容易踩的 5 個坑</h2><h3 id=1-資料已被其他人更新版本衝突>1. 資料已被其他人更新（版本衝突）</h3><p><strong>情境</strong>：你週一編輯第 42 筆資料到一半關掉了；週二同事把同一筆資料改了；週三你打開表單，按下「還原」，然後送出。同事週二的修改就這樣被你的舊草稿蓋掉了。</p><p><strong>判斷方式</strong>：草稿裡存的 <code>version</code> 是「開始編輯時」的 <code>updatedAt</code>。重新打開時，拿它和後端目前的 <code>updatedAt</code> 比對，不一樣就代表中間有人改過。</p><p>這也是為什麼我們堅持「讓使用者選擇」而不是自動填回：至少要讓使用者知道有衝突，自己判斷要不要還原。更嚴謹的做法是在送出時讓後端也檢查一次版本（樂觀鎖），不過那就是後端的工作了。</p><h3 id=2-容量上限約-5-mb>2. 容量上限（約 5 MB）</h3><p><code>localStorage</code> 每個網域（正確說法是同源）大約只有 5 MB，而且是<strong>整個網站共用</strong>。塞滿之後再寫入會丟出 <code>QuotaExceededError</code>。這時候舊的草稿還是可以讀出來還原，但新的內容就存不進去了。</p><p><strong>建議</strong>：</p><ul><li>每筆草稿都帶 <code>savedAt</code>，在 App 啟動時呼叫一次 <code>cleanupExpiredDrafts()</code>，清掉超過 7 天的草稿</li><li>不要把大型資料（圖片 Base64、超長的列表）放進草稿</li></ul><h3 id=3-json-解析失敗>3. JSON 解析失敗</h3><p><strong>原因</strong>：瀏覽器資料異常、程式改版後資料格式變了，或是有人打開 DevTools 手動改過內容。</p><p><strong>解法</strong>：<code>loadDraft()</code> 裡用 <code>try...catch</code> 包住 <code>JSON.parse()</code>，解析失敗就<strong>直接刪掉那筆損壞的草稿</strong>並回傳 <code>null</code>。壞掉的資料留著沒有任何好處，只會每次打開都報錯一次。</p><h3 id=4-多分頁同時編輯同一筆資料>4. 多分頁同時編輯同一筆資料</h3><p><strong>問題</strong>：使用者在兩個分頁打開同一筆資料，兩邊都在打字。因為 Key 一樣，<strong>後寫入的分頁會蓋掉先寫入的</strong>，最後還原的時候只剩其中一邊的內容。</p><p><strong>建議</strong>：瀏覽器在<strong>其他分頁</strong>修改 <code>localStorage</code> 時會觸發 <code>storage</code> 事件，可以用它來提醒使用者：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span><span class=lnt>8
+</span><span class=lnt>9
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-ts data-lang=ts><span class=line><span class=cl><span class=nx>useEffect</span><span class=p>(()</span> <span class=o>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kd>function</span> <span class=nx>handleStorage</span><span class=p>(</span><span class=nx>event</span>: <span class=kt>StorageEvent</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nx>event</span><span class=p>.</span><span class=nx>key</span> <span class=o>===</span> <span class=nx>draftKey</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nx>alert</span><span class=p>(</span><span class=s1>&#39;這份表單在另一個分頁也被修改了，請注意不要互相覆蓋。&#39;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=nb>window</span><span class=p>.</span><span class=nx>addEventListener</span><span class=p>(</span><span class=s1>&#39;storage&#39;</span><span class=p>,</span> <span class=nx>handleStorage</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=p>()</span> <span class=o>=&gt;</span> <span class=nb>window</span><span class=p>.</span><span class=nx>removeEventListener</span><span class=p>(</span><span class=s1>&#39;storage&#39;</span><span class=p>,</span> <span class=nx>handleStorage</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>},</span> <span class=p>[</span><span class=nx>draftKey</span><span class=p>]);</span>
+</span></span></code></pre></td></tr></table></div></div><h3 id=5-共用電腦與敏感資料>5. 共用電腦與敏感資料</h3><p><code>localStorage</code> 有兩個特性要特別小心：</p><ul><li><strong>明碼儲存</strong>：任何能打開 DevTools 的人都看得到，同網域下的任何 JavaScript（包含被 XSS 注入的程式碼）也都讀得到</li><li><strong>不會自動過期</strong>：使用者登出之後，草稿還是一直留在那台電腦上</li></ul><p><strong>建議</strong>：</p><ul><li>共用電腦情境下，Key 加入 <code>userId</code> 做帳號隔離（我們的 <code>getDraftKey()</code> 已經支援），避免 A 同事登入後看到 B 同事的草稿</li><li>登出時清掉該使用者的所有草稿</li><li><strong>密碼、Token、身分證字號、信用卡號這類敏感資料，絕對不要寫進草稿</strong></li></ul><hr><h2 id=什麼情況不適合用這個做法>什麼情況不適合用這個做法？</h2><p><code>localStorage</code> 草稿是「防手滑」的輕量方案，下面這些情況請考慮存回後端，或乾脆不要做草稿：</p><ul><li><strong>需要跨電腦、跨瀏覽器同步</strong>：在公司電腦填一半，回家想用筆電接著填</li><li><strong>表單包含大量圖片或附件</strong>需要一併保留</li><li><strong>多人需要同時協作</strong>編輯同一份文件（這需要的是 Google Docs 那種即時協作機制）</li><li><strong>涉及高機密、金融交易或嚴格稽核要求</strong>的表單：資料不應該以明碼留在使用者的電腦上</li></ul><hr><h2 id=重點整理開發-checklist>重點整理（開發 Checklist）</h2><ul><li><input disabled type=checkbox> Key 包含表單名稱與資料 ID（有共用電腦情境建議再加 <code>userId</code>）</li><li><input disabled type=checkbox> 編輯模式有記錄資料版本（<code>updatedAt</code>），用來辨識草稿是否過期</li><li><input disabled type=checkbox> 寫入使用 Debounce，並搭配 <code>beforeunload</code> 補存</li><li><input disabled type=checkbox> 偵測到草稿時，先暫停自動儲存，等使用者決定</li><li><input disabled type=checkbox> 所有 <code>localStorage</code> 讀寫與 <code>JSON.parse</code> 都有包 <code>try...catch</code></li><li><input disabled type=checkbox> 明確區分「取消 / 送出（清除草稿）」與「關閉視窗（保留草稿）」</li><li><input disabled type=checkbox> 已排除 <code>File</code> 等無法序列化的欄位，並在 UI 提示使用者重選附件</li><li><input disabled type=checkbox> 不存放密碼、Token 或高敏感個資</li></ul><p>做到這幾點，你的表單就不會再因為一次手滑，讓使用者辛苦打的內容全部消失了。🎉</p></section><footer class=article-footer><section class=article-tags><a href=/tags/react/>React</a>
+<a href=/tags/typescript/>TypeScript</a>
+<a href=/tags/localstorage/>LocalStorage</a>
+<a href=/tags/%E8%A1%A8%E5%96%AE/>表單</a></section></footer></article><aside class=related-content--wrapper><h2 class=section-title>Related content</h2><div class=related-content><div class="flex article-list--tile"><article class=has-image><a href=/p/orm-guide/><div class=article-image><img src=/p/orm-guide/orm-crud.503e2674165a68e379e2e0a569d1c14c_hu12097369910464284259.png width=250 height=150 loading=lazy alt="Featured image of post ORM 新手入門：什麼是 ORM？讓資料庫操作超直覺，從原理到實作一次搞懂！" data-key=orm-guide data-hash="md5-UD4mdBZaaON54uCladHBTA=="></div><div class=article-details><h2 class=article-title>ORM 新手入門：什麼是 ORM？讓資料庫操作超直覺，從原理到實作一次搞懂！</h2></div></a></article><article class=has-image><a href=/p/sql-crud-guide/><div class=article-image><img src=/p/sql-crud-guide/sql-crud.923a70c4cc8f69c60cad529aed226f70_hu6921394221525610255.png width=250 height=150 loading=lazy alt="Featured image of post SQL 新手入門：一篇學會資料庫 CRUD，從基礎到進階！" data-key=sql-crud-guide data-hash="md5-kjpwxMyPacYMrVKa7SJvcA=="></div><div class=article-details><h2 class=article-title>SQL 新手入門：一篇學會資料庫 CRUD，從基礎到進階！</h2></div></a></article><article class=has-image><a href=/p/git-vs-github/><div class=article-image><img src=/p/git-vs-github/git-github.27b7fd2fd87093ffdcf9a3e697049777_hu11609125152282669174.png width=250 height=150 loading=lazy alt="Featured image of post Git 和 GitHub 的區別？以及那些你不知道的冷知識！" data-key=git-vs-github data-hash="md5-J7f9L9hwk//c+aPmlwSXdw=="></div><div class=article-details><h2 class=article-title>Git 和 GitHub 的區別？以及那些你不知道的冷知識！</h2></div></a></article><article class=has-image><a href=/p/python-polymorphism-guide/><div class=article-image><img src=/p/python-polymorphism-guide/python_polymorphism_guide.0244d23d89858032c59029018ae09279_hu4577286421694334425.png width=250 height=150 loading=lazy alt="Featured image of post Python OOP入門指南 (四) ：多型" data-key=python-polymorphism-guide data-hash="md5-AkTSPYmFgDLFkCkBiuCSeQ=="></div><div class=article-details><h2 class=article-title>Python OOP入門指南 (四) ：多型</h2></div></a></article><article class=has-image><a href=/p/python-abstract-class-guide/><div class=article-image><img src=/p/python-abstract-class-guide/python_abc_guide.ec890f42f5c2a2303b83d5588d598a95_hu3396738684149395731.png width=250 height=150 loading=lazy alt="Featured image of post Python OOP入門指南 (二) ：抽象  掌握 ABC 與 @abstractmethod" data-key=python-abstract-class-guide data-hash="md5-7IkPQvXCojA7g9VYjVmKlQ=="></div><div class=article-details><h2 class=article-title>Python OOP入門指南 (二) ：抽象 掌握 ABC 與 @abstractmethod</h2></div></a></article></div></div></aside><div class=disqus-container><div id=disqus_thread></div><script>window.disqus_config=function(){},function(){if(["localhost","127.0.0.1"].indexOf(window.location.hostname)!=-1){document.getElementById("disqus_thread").innerHTML="Disqus comments not available by default when the website is previewed locally.";return}var t=document,e=t.createElement("script");e.async=!0,e.src="//michelle-theme.disqus.com/embed.js",e.setAttribute("data-timestamp",+new Date),(t.head||t.body).appendChild(e)}()</script><noscript>Please enable JavaScript to view the <a href=https://disqus.com/?ref_noscript>comments powered by Disqus.</a></noscript><a href=https://disqus.com class=dsq-brlink>comments powered by <span class=logo-disqus>Disqus</span></a></div><style>.disqus-container{background-color:var(--card-background);border-radius:var(--card-border-radius);box-shadow:var(--shadow-l1);padding:var(--card-padding)}</style><script>window.addEventListener("onColorSchemeChange",e=>{typeof DISQUS=="object"&&DISQUS.reset({reload:!0})})</script><footer class=site-footer><section class=copyright>&copy;
+2024 -
+2026 Tomatos's Cat</section><section class=powerby>2025 Michelle's Blog. All rights reserved<br>Built with <a href=https://gohugo.io/ target=_blank rel=noopener>Hugo</a><br>Theme <b><a href=https://github.com/CaiJimmy/hugo-theme-stack target=_blank rel=noopener data-version=3.29.0>Stack</a></b> designed by <a href=https://jimmycai.com target=_blank rel=noopener>Jimmy</a></section></footer><div class=pswp tabindex=-1 role=dialog aria-hidden=true><div class=pswp__bg></div><div class=pswp__scroll-wrap><div class=pswp__container><div class=pswp__item></div><div class=pswp__item></div><div class=pswp__item></div></div><div class="pswp__ui pswp__ui--hidden"><div class=pswp__top-bar><div class=pswp__counter></div><button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+<button class="pswp__button pswp__button--share" title=Share></button>
+<button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+<button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button><div class=pswp__preloader><div class=pswp__preloader__icn><div class=pswp__preloader__cut><div class=pswp__preloader__donut></div></div></div></div></div><div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap"><div class=pswp__share-tooltip></div></div><button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+</button>
+<button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button><div class=pswp__caption><div class=pswp__caption__center></div></div></div></div></div><script src=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo=" crossorigin=anonymous defer></script><script src=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU=" crossorigin=anonymous defer></script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css crossorigin=anonymous><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css crossorigin=anonymous></main></div><script src=https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z+KMkF24hUW8WePSA9HM=" crossorigin=anonymous></script><script type=text/javascript src=/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js defer></script><script>(function(){const e=document.createElement("link");e.href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap",e.type="text/css",e.rel="stylesheet",document.head.appendChild(e)})()</script></body></html>
